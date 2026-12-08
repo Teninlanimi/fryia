@@ -1,0 +1,199 @@
+{
+  "datasets": {
+    "fintech_intent_rows": 442,
+    "fintech_intent_original_rows": 260,
+    "fintech_entity_groups": 24,
+    "orcas_gold_rows": 636,
+    "orcas_unique_domains": 411,
+    "gsc_raw_rows": 507,
+    "gsc_clusters": 240,
+    "gsc_sites": 12,
+    "gsc_cannibalized_rate": 0.525
+  },
+  "best_intent_model": "TFIDF+LogReg",
+  "best_cannibalization_model": "LogisticRegression",
+  "fintech_intent_group_cv": [
+    {
+      "model": "MajorityBaseline",
+      "accuracy": 0.3384615384615385,
+      "macro_f1": 0.12643678160919541,
+      "weighted_f1": 0.17117595048629533,
+      "ece": 0.0013188306599204447
+    },
+    {
+      "model": "LexiconRuleBaseline",
+      "accuracy": 0.7884615384615384,
+      "macro_f1": 0.7888209841495488,
+      "weighted_f1": 0.7887164307326187,
+      "ece": 0.27695559728785907
+    },
+    {
+      "model": "TFIDF+LogReg",
+      "accuracy": 0.8,
+      "macro_f1": 0.8044834982599014,
+      "weighted_f1": 0.7997498360516322,
+      "ece": 0.04300252273721113
+    },
+    {
+      "model": "TFIDF+CalibratedSVC",
+      "accuracy": 0.7961538461538461,
+      "macro_f1": 0.7990446963090139,
+      "weighted_f1": 0.7963266345563739,
+      "ece": 0.04602938314433869
+    },
+    {
+      "model": "CatBoostHybrid",
+      "accuracy": 0.7923076923076923,
+      "macro_f1": 0.7957483138393238,
+      "weighted_f1": 0.7915230939981217,
+      "ece": 0.055838242730666426
+    }
+  ],
+  "fintech_intent_random_cv": [
+    {
+      "model": "MajorityBaseline",
+      "accuracy": 0.3393665158371041,
+      "macro_f1": 0.1266891891891892,
+      "weighted_f1": 0.1719762749174514,
+      "ece": 3.258909260395182e-06
+    },
+    {
+      "model": "LexiconRuleBaseline",
+      "accuracy": 0.8167420814479638,
+      "macro_f1": 0.8113649754611857,
+      "weighted_f1": 0.8149490564011166,
+      "ece": 0.2855123097833399
+    },
+    {
+      "model": "TFIDF+LogReg",
+      "accuracy": 0.9253393665158371,
+      "macro_f1": 0.9254582566113593,
+      "weighted_f1": 0.9252063164042575,
+      "ece": 0.08795352054226797
+    },
+    {
+      "model": "TFIDF+CalibratedSVC",
+      "accuracy": 0.9343891402714932,
+      "macro_f1": 0.9354007696352711,
+      "weighted_f1": 0.9343233516163091,
+      "ece": 0.08159963744638837
+    },
+    {
+      "model": "CatBoostHybrid",
+      "accuracy": 0.8755656108597285,
+      "macro_f1": 0.8756397741410661,
+      "weighted_f1": 0.8750983491521566,
+      "ece": 0.049432236674422175
+    }
+  ],
+  "orcas_gold_group_cv": [
+    {
+      "model": "MajorityBaseline",
+      "accuracy": 0.6635220125786163,
+      "macro_f1": 0.26591052299936985,
+      "weighted_f1": 0.529312456159123,
+      "ece": 0.1536645827489676
+    },
+    {
+      "model": "LexiconRuleBaseline",
+      "accuracy": 0.7484276729559748,
+      "macro_f1": 0.5477728968942636,
+      "weighted_f1": 0.7054442823230603,
+      "ece": 0.26474978687693773
+    },
+    {
+      "model": "TFIDF+LogReg",
+      "accuracy": 0.710691823899371,
+      "macro_f1": 0.6545594837261505,
+      "weighted_f1": 0.7071462793553989,
+      "ece": 0.06160865112015789
+    },
+    {
+      "model": "TFIDF+CalibratedSVC",
+      "accuracy": 0.7122641509433962,
+      "macro_f1": 0.6167878408525528,
+      "weighted_f1": 0.6981288180164499,
+      "ece": 0.07337406861804718
+    },
+    {
+      "model": "CatBoostHybrid",
+      "accuracy": 0.7232704402515723,
+      "macro_f1": 0.6433000859591645,
+      "weighted_f1": 0.7199366303401924,
+      "ece": 0.03474078061468702
+    }
+  ],
+  "ood_fintech_to_orcas_stress_test": {
+    "accuracy": 0.5566037735849056,
+    "macro_f1": 0.4431312166380174,
+    "weighted_f1": 0.571930554546624
+  },
+  "cannibalization_site_group_cv": [
+    {
+      "model": "NaiveRule(n_urls>=2)",
+      "f1": 0.7098591549295775,
+      "precision": 0.5502183406113537,
+      "recall": 1.0,
+      "pr_auc": 0.5502183406113537,
+      "precision_at_20": 0.6
+    },
+    {
+      "model": "HeuristicSeverity",
+      "f1": 0.7788778877887789,
+      "precision": 0.6666666666666666,
+      "recall": 0.9365079365079365,
+      "pr_auc": 0.8736768929205263,
+      "precision_at_20": 1.0
+    },
+    {
+      "model": "LogisticRegression",
+      "f1": 0.9880478087649402,
+      "precision": 0.992,
+      "recall": 0.9841269841269841,
+      "pr_auc": 0.9994573046790204,
+      "precision_at_20": 1.0
+    },
+    {
+      "model": "CatBoost",
+      "f1": 0.9879518072289156,
+      "precision": 1.0,
+      "recall": 0.9761904761904762,
+      "pr_auc": 0.9994507731988047,
+      "precision_at_20": 1.0
+    }
+  ],
+  "cannibalization_random_cv": [
+    {
+      "model": "NaiveRule(n_urls>=2)",
+      "f1": 0.7098591549295775,
+      "precision": 0.5502183406113537,
+      "recall": 1.0,
+      "pr_auc": 0.5502183406113537,
+      "precision_at_20": 0.6
+    },
+    {
+      "model": "HeuristicSeverity",
+      "f1": 0.7788778877887789,
+      "precision": 0.6666666666666666,
+      "recall": 0.9365079365079365,
+      "pr_auc": 0.8736768929205263,
+      "precision_at_20": 1.0
+    },
+    {
+      "model": "LogisticRegression",
+      "f1": 0.9841269841269841,
+      "precision": 0.9841269841269841,
+      "recall": 0.9841269841269841,
+      "pr_auc": 0.9992112138409887,
+      "precision_at_20": 1.0
+    },
+    {
+      "model": "CatBoost",
+      "f1": 0.9802371541501976,
+      "precision": 0.9763779527559056,
+      "recall": 0.9841269841269841,
+      "pr_auc": 0.9994462144229586,
+      "precision_at_20": 1.0
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+query_id,query,seo_intent,broder_intent,sub_vertical,entity_group,is_paraphrase
+ft_0000,what is usdc stablecoin,informational,informational,stablecoins,usdc,false
+ft_0001,how does usdc maintain its dollar peg,informational,informational,stablecoins,usdc,false
+ft_0002,usdc reserve breakdown monthly attestation,informational,informational,stablecoins,usdc,false
+ft_0003,is usdc safer than bank deposits,informational,informational,stablecoins,usdc,false
+ft_0004,usdc settlement finality time on base vs solana,informational,informational,stablecoins,usdc,false
+ft_0005,usdc vs usdt for b2b treasury,commercial,informational,stablecoins,usdc,false
+ft_0006,usdc vs pyusd enterprise fees,commercial,informational,stablecoins,usdc,false
+ft_0007,best chain for low fee usdc transfers,commercial,informational,stablecoins,usdc,false
+ft_0008,top institutional usdc custody providers,commercial,informational,stablecoins,usdc,false
+ft_0009,usdc vs swift wire cost comparison,commercial,informational,cross_border_payments,usdc,false
+ft_0010,buy usdc with ach zero fee,transactional,transactional,wallets_exchanges,usdc,false
+ft_0011,convert usdc to usd bank account,transactional,transactional,wallets_exchanges,usdc,false
+ft_0012,integrate usdc checkout api,transactional,transactional,fintech_infrastructure,usdc,false
+ft_0013,mint usdc institutional onboarding,transactional,transactional,stablecoins,usdc,false
+ft_0014,send usdc cross border supplier payment,transactional,transactional,cross_border_payments,usdc,false
+ft_0015,circle usdc transparency page,navigational,navigational,stablecoins,usdc,false
+ft_0016,circle developer docs usdc cctp,navigational,navigational,fintech_infrastructure,usdc,false
+ft_0017,circle mint portal login,navigational,navigational,stablecoins,usdc,false
+ft_0018,usdc smart contract address ethereum,navigational,navigational,stablecoins,usdc,false
+ft_0019,usdc,informational,informational,stablecoins,usdc,false
+ft_0020,how tether usdt backing works,informational,informational,stablecoins,usdt,false
+ft_0021,usdt trc20 vs erc20 gas differences,informational,informational,stablecoins,usdt,false
+ft_0022,why does usdt trade above or below 1 dollar,informational,informational,stablecoins,usdt,false
+ft_0023,is usdt legal under eu mica rules,informational,informational,compliance_regulation,usdt,false
+ft_0024,usdt market share in emerging markets,informational,informational,stablecoins,usdt,false
+ft_0025,usdt vs dai decentralization tradeoff,commercial,informational,stablecoins,usdt,false
+ft_0026,cheapest network to send usdt,commercial,informational,cross_border_payments,usdt,false
+ft_0027,best business wallet for usdt payouts,commercial,informational,wallets_exchanges,usdt,false
+ft_0028,usdt vs eurc for vendor payments,commercial,informational,cross_border_payments,usdt,false
+ft_0029,usdt merchant payment gateway comparison,commercial,informational,fintech_infrastructure,usdt,false
+ft_0030,swap usdt to local currency nigeria,transactional,transactional,wallets_exchanges,usdt,false
+ft_0031,accept usdt payments on ecommerce store,transactional,transactional,fintech_infrastructure,usdt,false
+ft_0032,redeem usdt for fiat wire,transactional,transactional,wallets_exchanges,usdt,false
+ft_0033,buy usdt with corporate debit card,transactional,transactional,wallets_exchanges,usdt,false
+ft_0034,tether transparency reserves report,navigational,navigational,stablecoins,usdt,false
+ft_0035,tether io account login,navigational,navigational,wallets_exchanges,usdt,false
+ft_0036,usdt tronscan contract tracker,navigational,navigational,stablecoins,usdt,false
+ft_0037,what is eurc euro stablecoin,informational,informational,stablecoins,eurc,false
+ft_0038,euro stablecoin adoption in sepa zone,informational,informational,stablecoins,eurc,false
+ft_0039,how euro backed stablecoins handle negative rates,informational,informational,treasury_yield,eurc,false
+ft_0040,eurc vs eurt liquidity comparison,commercial,informational,stablecoins,eurc,false
+ft_0041,best mica compliant euro stablecoins 2026,commercial,informational,compliance_regulation,eurc,false
+ft_0042,eurc vs sepa instant for fx settlement,commercial,informational,cross_border_payments,eurc,false
+ft_0043,convert eurc to usdc onchain,transactional,transactional,wallets_exchanges,eurc,false
+ft_0044,settle european invoices in eurc,transactional,transactional,cross_border_payments,eurc,false
+ft_0045,circle eurc api documentation,navigational,navigational,fintech_infrastructure,eurc,false
+ft_0046,eurc reserve attestation pdf,navigational,navigational,stablecoins,eurc,false
+ft_0047,how pyusd stablecoin works on solana,informational,informational,stablecoins,pyusd,false
+ft_0048,who issues pyusd for paypal,informational,informational,stablecoins,pyusd,false
+ft_0049,pyusd freeze and wipe contract functions explained,informational,informational,compliance_regulation,pyusd,false
+ft_0050,pyusd vs usdc for consumer checkout,commercial,informational,stablecoins,pyusd,false
+ft_0051,pyusd rewards rate vs high yield savings,commercial,informational,treasury_yield,pyusd,false
+ft_0052,buy pyusd in paypal app,transactional,transactional,wallets_exchanges,pyusd,false
+ft_0053,transfer pyusd to external wallet,transactional,transactional,wallets_exchanges,pyusd,false
+ft_0054,paypal pyusd terms and conditions,navigational,navigational,compliance_regulation,pyusd,false
+ft_0055,paxos pyusd attestation page,navigational,navigational,stablecoins,pyusd,false
+ft_0056,how crypto backed stablecoins like dai stay pegged,informational,informational,stablecoins,dai,false
+ft_0057,dai savings rate ssr mechanism explained,informational,informational,treasury_yield,dai,false
+ft_0058,what changed between dai and usds,informational,informational,stablecoins,dai,false
+ft_0059,dai vs usdc for corporate treasury risk,commercial,informational,treasury_yield,dai,false
+ft_0060,decentralized stablecoins comparison 2026,commercial,informational,stablecoins,dai,false
+ft_0061,deposit dai into sky savings rate,transactional,transactional,treasury_yield,dai,false
+ft_0062,mint dai against tokenized t-bills,transactional,transactional,treasury_yield,dai,false
+ft_0063,sky money portal login,navigational,navigational,treasury_yield,dai,false
+ft_0064,makerdao oasis app,navigational,navigational,wallets_exchanges,dai,false
+ft_0065,how delta neutral synthetic dollar usde works,informational,informational,stablecoins,usde,false
+ft_0066,funding rate risk in yield bearing stablecoins,informational,informational,treasury_yield,usde,false
+ft_0067,ethena usde vs tokenized money market funds,commercial,informational,treasury_yield,usde,false
+ft_0068,highest risk adjusted stablecoin yields,commercial,informational,treasury_yield,usde,false
+ft_0069,stake usde for susde,transactional,transactional,treasury_yield,usde,false
+ft_0070,ethena labs dashboard,navigational,navigational,treasury_yield,usde,false
+ft_0071,ripple rlusd stablecoin use cases,informational,informational,cross_border_payments,rlusd,false
+ft_0072,nydfs trust charter for rlusd explained,informational,informational,compliance_regulation,rlusd,false
+ft_0073,rlusd vs usdc for bank cross border liquidity,commercial,informational,cross_border_payments,rlusd,false
+ft_0074,enable rlusd payouts in enterprise treasury,transactional,transactional,cross_border_payments,rlusd,false
+ft_0075,ripple rlusd transparency portal,navigational,navigational,stablecoins,rlusd,false
+ft_0076,what is paxos global dollar usdg,informational,informational,stablecoins,paxos,false
+ft_0077,how nydfs regulates fiat backed stablecoins,informational,informational,compliance_regulation,paxos,false
+ft_0078,paxos vs circle institutional issuer comparison,commercial,informational,stablecoins,paxos,false
+ft_0079,open paxos institutional settlement account,transactional,transactional,fintech_infrastructure,paxos,false
+ft_0080,paxos client portal sign in,navigational,navigational,fintech_infrastructure,paxos,false
+ft_0081,what are tokenized treasury bills,informational,informational,treasury_yield,treasury_tbills,false
+ft_0082,how corporate treasurers earn yield on idle cash,informational,informational,treasury_yield,treasury_tbills,false
+ft_0083,accounting treatment of stablecoins vs money market tokens,informational,informational,compliance_regulation,treasury_tbills,false
+ft_0084,ondo usdy vs blackrock buidl vs franklin benji,commercial,informational,treasury_yield,treasury_tbills,false
+ft_0085,best yield bearing stablecoins for fintech startups,commercial,informational,treasury_yield,treasury_tbills,false
+ft_0086,tokenized t-bill platform fees comparison,commercial,informational,treasury_yield,treasury_tbills,false
+ft_0087,invest corporate treasury in tokenized t-bills,transactional,transactional,treasury_yield,treasury_tbills,false
+ft_0088,redeem buidl tokens to usdc instant,transactional,transactional,treasury_yield,treasury_tbills,false
+ft_0089,ondo finance institutional login,navigational,navigational,treasury_yield,treasury_tbills,false
+ft_0090,eu mica stablecoin rules summary,informational,informational,compliance_regulation,mica,false
+ft_0091,difference between emt and art under mica,informational,informational,compliance_regulation,mica,false
+ft_0092,mica transaction cap for non euro stablecoins,informational,informational,compliance_regulation,mica,false
+ft_0093,mica compliance software vendors for exchanges,commercial,informational,compliance_regulation,mica,false
+ft_0094,best emi license jurisdictions in europe,commercial,informational,compliance_regulation,mica,false
+ft_0095,file mica whitepaper notification,transactional,transactional,compliance_regulation,mica,false
+ft_0096,esma mica register search,navigational,navigational,compliance_regulation,mica,false
+ft_0097,us federal stablecoin bill reserve requirements,informational,informational,compliance_regulation,us_stablecoin_law,false
+ft_0098,state vs federal charter for stablecoin issuers,informational,informational,compliance_regulation,us_stablecoin_law,false
+ft_0099,can non banks issue payment stablecoins in the us,informational,informational,compliance_regulation,us_stablecoin_law,false
+ft_0100,fintech legal counsel for stablecoin licensing,commercial,informational,compliance_regulation,us_stablecoin_law,false
+ft_0101,apply for state money transmitter license,transactional,transactional,compliance_regulation,us_stablecoin_law,false
+ft_0102,occ interpretive letter crypto custody pdf,navigational,navigational,compliance_regulation,us_stablecoin_law,false
+ft_0103,what is crypto travel rule for vasps,informational,informational,compliance_regulation,kyb_aml,false
+ft_0104,how blockchain analytics detects sanctions exposure,informational,informational,compliance_regulation,kyb_aml,false
+ft_0105,kyb verification checklist for fintech onboarding,informational,informational,compliance_regulation,kyb_aml,false
+ft_0106,chainalysis vs trm labs vs elliptic pricing,commercial,informational,compliance_regulation,kyb_aml,false
+ft_0107,best kyb api for global fintech startups,commercial,informational,compliance_regulation,kyb_aml,false
+ft_0108,notabene vs sygna travel rule solution,commercial,informational,compliance_regulation,kyb_aml,false
+ft_0109,integrate wallet screening api,transactional,transactional,compliance_regulation,kyb_aml,false
+ft_0110,book kyb compliance demo,transactional,transactional,compliance_regulation,kyb_aml,false
+ft_0111,trm labs login,navigational,navigational,compliance_regulation,kyb_aml,false
+ft_0112,persona kyb dashboard,navigational,navigational,compliance_regulation,kyb_aml,false
+ft_0113,how stripe stablecoin payouts work,informational,informational,fintech_infrastructure,stripe,false
+ft_0114,stripe crypto onramp supported countries,informational,informational,wallets_exchanges,stripe,false
+ft_0115,stripe vs adyen cross border pricing,commercial,informational,fintech_infrastructure,stripe,false
+ft_0116,stripe connect vs bridge for stablecoin payouts,commercial,informational,fintech_infrastructure,stripe,false
+ft_0117,enable usdc payments in stripe checkout,transactional,transactional,fintech_infrastructure,stripe,false
+ft_0118,create stripe treasury financial account,transactional,transactional,treasury_yield,stripe,false
+ft_0119,stripe dashboard login,navigational,navigational,fintech_infrastructure,stripe,false
+ft_0120,stripe api reference webhooks,navigational,navigational,fintech_infrastructure,stripe,false
+ft_0121,what is interchange plus pricing in acquiring,informational,informational,fintech_infrastructure,adyen,false
+ft_0122,how network tokenization improves auth rates,informational,informational,fintech_infrastructure,adyen,false
+ft_0123,adyen vs checkout.com for global enterprise,commercial,informational,fintech_infrastructure,adyen,false
+ft_0124,request adyen enterprise pricing quote,transactional,transactional,fintech_infrastructure,adyen,false
+ft_0125,adyen customer area login,navigational,navigational,fintech_infrastructure,adyen,false
+ft_0126,adyen docs drop-in integration,navigational,navigational,fintech_infrastructure,adyen,false
+ft_0127,how multi currency virtual ibans work,informational,informational,cross_border_payments,wise_fx,false
+ft_0128,mid market fx rate vs correspondent banking markup,informational,informational,cross_border_payments,wise_fx,false
+ft_0129,wise business vs airwallex vs mercury,commercial,informational,cross_border_payments,wise_fx,false
+ft_0130,cheapest way to pay international contractors in usd,commercial,informational,cross_border_payments,wise_fx,false
+ft_0131,open multi currency business account online,transactional,transactional,cross_border_payments,wise_fx,false
+ft_0132,send mass batch payout via wise api,transactional,transactional,cross_border_payments,wise_fx,false
+ft_0133,wise business sign in,navigational,navigational,cross_border_payments,wise_fx,false
+ft_0134,airwallex web app login,navigational,navigational,cross_border_payments,wise_fx,false
+ft_0135,fednow vs rtp settlement limits,informational,informational,cross_border_payments,fednow,false
+ft_0136,is fednow available 24/7 for fintechs,informational,informational,cross_border_payments,fednow,false
+ft_0137,fednow vs stablecoins for instant b2b settlement,commercial,informational,cross_border_payments,fednow,false
+ft_0138,best fednow sponsor banks for fintech apps,commercial,informational,fintech_infrastructure,fednow,false
+ft_0139,connect app to fednow instant payments api,transactional,transactional,fintech_infrastructure,fednow,false
+ft_0140,federal reserve fednow service status,navigational,navigational,cross_border_payments,fednow,false
+ft_0141,sepa instant credit transfer cutoff and limits,informational,informational,cross_border_payments,sepa,false
+ft_0142,eu instant payments regulation mandatory deadline,informational,informational,compliance_regulation,sepa,false
+ft_0143,sepa instant vs eurc on base fees,commercial,informational,cross_border_payments,sepa,false
+ft_0144,best iban provider for european fintech,commercial,informational,fintech_infrastructure,sepa,false
+ft_0145,automate sepa instant payouts api,transactional,transactional,fintech_infrastructure,sepa,false
+ft_0146,epc sepa rulebook download,navigational,navigational,compliance_regulation,sepa,false
+ft_0147,ach return codes r01 r02 r10 explained,informational,informational,fintech_infrastructure,ach,false
+ft_0148,how long does same day ach take to settle,informational,informational,cross_border_payments,ach,false
+ft_0149,ach vs wire transfer vs stablecoin costs,commercial,informational,cross_border_payments,ach,false
+ft_0150,best ach payment processor for saas b2b,commercial,informational,fintech_infrastructure,ach,false
+ft_0151,start accepting ach direct debit online,transactional,transactional,fintech_infrastructure,ach,false
+ft_0152,nacha operating rules portal,navigational,navigational,compliance_regulation,ach,false
+ft_0153,what is swift gpi tracking uetr,informational,informational,cross_border_payments,swift,false
+ft_0154,iso 20022 migration impact on cross border wires,informational,informational,cross_border_payments,swift,false
+ft_0155,swift gpi vs stablecoin rails settlement speed,commercial,informational,cross_border_payments,swift,false
+ft_0156,alternatives to swift for emerging market payouts,commercial,informational,cross_border_payments,swift,false
+ft_0157,send international wire transfer corporate account,transactional,transactional,cross_border_payments,swift,false
+ft_0158,swift bic code lookup tool,navigational,navigational,cross_border_payments,swift,false
+ft_0159,what is stablecoin payment orchestration,informational,informational,fintech_infrastructure,bridge_orchestration,false
+ft_0160,how fiat to stablecoin virtual accounts work,informational,informational,fintech_infrastructure,bridge_orchestration,false
+ft_0161,bridge xyz vs zero hash vs bvnk,commercial,informational,fintech_infrastructure,bridge_orchestration,false
+ft_0162,best stablecoin orchestration api for latin america,commercial,informational,cross_border_payments,bridge_orchestration,false
+ft_0163,launch virtual usd account with stablecoin settlement,transactional,transactional,fintech_infrastructure,bridge_orchestration,false
+ft_0164,bridge api sandbox keys,navigational,navigational,fintech_infrastructure,bridge_orchestration,false
+ft_0165,what is mpc wallet security for institutions,informational,informational,wallets_exchanges,fireblocks_custody,false
+ft_0166,multisig vs mpc custody for fintech treasury,commercial,informational,wallets_exchanges,fireblocks_custody,false
+ft_0167,fireblocks vs anchorage vs bitgo pricing,commercial,informational,wallets_exchanges,fireblocks_custody,false
+ft_0168,deploy institutional mpc treasury vault,transactional,transactional,wallets_exchanges,fireblocks_custody,false
+ft_0169,fireblocks console login,navigational,navigational,wallets_exchanges,fireblocks_custody,false
+ft_0170,what causes crypto onramp fx spread,informational,informational,wallets_exchanges,on_off_ramps,false
+ft_0171,how local payment rails connect to usdc liquidity,informational,informational,cross_border_payments,on_off_ramps,false
+ft_0172,moonpay vs transak vs alchemy pay fees,commercial,informational,wallets_exchanges,on_off_ramps,false
+ft_0173,best stablecoin offramp for africa and latam,commercial,informational,cross_border_payments,on_off_ramps,false
+ft_0174,embed fiat to usdc onramp widget,transactional,transactional,fintech_infrastructure,on_off_ramps,false
+ft_0175,yellow card api documentation,navigational,navigational,fintech_infrastructure,on_off_ramps,false
+ft_0176,what is banking as a service baas architecture,informational,informational,fintech_infrastructure,baas_ledger,false
+ft_0177,double entry ledger design for fintech wallets,informational,informational,fintech_infrastructure,baas_ledger,false
+ft_0178,fdic pass through insurance requirements for baas,informational,informational,compliance_regulation,baas_ledger,false
+ft_0179,unit vs synctera vs treasury prime,commercial,informational,fintech_infrastructure,baas_ledger,false
+ft_0180,modern treasury vs tigerbeetle vs formance,commercial,informational,fintech_infrastructure,baas_ledger,false
+ft_0181,launch branded fintech debit card program,transactional,transactional,fintech_infrastructure,baas_ledger,false
+ft_0182,formance ledger github,navigational,navigational,fintech_infrastructure,baas_ledger,false
+ft_0183,burn and mint vs lock and mint stablecoin bridging,informational,informational,stablecoins,cctp_bridging,false
+ft_0184,how circle cctp eliminates wrapped asset risk,informational,informational,stablecoins,cctp_bridging,false
+ft_0185,cctp vs layerzero vs chainlink ccip for stablecoins,commercial,informational,fintech_infrastructure,cctp_bridging,false
+ft_0186,bridge usdc from ethereum to arbitrum low cost,transactional,transactional,wallets_exchanges,cctp_bridging,false
+ft_0187,chainlink ccip explorer,navigational,navigational,fintech_infrastructure,cctp_bridging,false
+ft_0188,stablecoin api,commercial,informational,fintech_infrastructure,bridge_orchestration,false
+ft_0189,usdc settlement,informational,informational,cross_border_payments,usdc,false
+ft_0190,fintech compliance software,commercial,informational,compliance_regulation,kyb_aml,false
+ft_0191,usdt fees,informational,informational,stablecoins,usdt,false
+ft_0192,circle api pricing,commercial,informational,fintech_infrastructure,usdc,false
+ft_0193,stripe stablecoins,informational,informational,fintech_infrastructure,stripe,false
+ft_0194,fednow api,navigational,navigational,fintech_infrastructure,fednow,false
+ft_0195,buy eurc,transactional,transactional,wallets_exchanges,eurc,false
+ft_0196,pyusd yield,informational,informational,treasury_yield,pyusd,false
+ft_0197,wise fees,informational,informational,cross_border_payments,wise_fx,false
+ft_0198,ach api,commercial,informational,fintech_infrastructure,ach,false
+ft_0199,mica stablecoins,informational,informational,compliance_regulation,mica,false
+ft_0200,paxos trust,navigational,navigational,compliance_regulation,paxos,false
+ft_0201,b2b stablecoin payouts,commercial,informational,cross_border_payments,bridge_orchestration,false
+ft_0202,corporate treasury t-bills,informational,informational,treasury_yield,treasury_tbills,false
+ft_0203,mpc wallet,informational,informational,wallets_exchanges,fireblocks_custody,false
+ft_0204,cross border wire cost,informational,informational,cross_border_payments,swift,false
+ft_0205,send usdc,transactional,transactional,wallets_exchanges,usdc,false
+ft_0206,sepa instant,informational,informational,cross_border_payments,sepa,false
+ft_0207,adyen docs,navigational,navigational,fintech_infrastructure,adyen,false
+ft_0208,usdc depeg march 2023 silicon valley bank,informational,informational,stablecoins,usdc,false
+ft_0209,circle reserve fund blackrock composition,informational,informational,stablecoins,usdc,false
+ft_0210,usdt tron energy fee savings,informational,informational,stablecoins,usdt,false
+ft_0211,eurc liquidity pools base aerodrome,informational,informational,stablecoins,eurc,false
+ft_0212,pyusd solana token extensions confidential transfers,informational,informational,stablecoins,pyusd,false
+ft_0213,makerdao endgame sky rebrand,informational,informational,stablecoins,dai,false
+ft_0214,ethena susde negative funding risk,informational,informational,treasury_yield,usde,false
+ft_0215,rlusd enterprise liquidity corridors,informational,informational,cross_border_payments,rlusd,false
+ft_0216,paxos usdg yield sharing model,informational,informational,stablecoins,paxos,false
+ft_0217,mica e-money token capital adequacy,informational,informational,compliance_regulation,mica,false
+ft_0218,genius act state vs federal stablecoin threshold,informational,informational,compliance_regulation,us_stablecoin_law,false
+ft_0219,vasp travel rule threshold fatf,informational,informational,compliance_regulation,kyb_aml,false
+ft_0220,stripe bridge stablecoin acquisition rationale,informational,informational,fintech_infrastructure,stripe,false
+ft_0221,iso 20022 swift pacs.008 remittance fields,informational,informational,cross_border_payments,swift,false
+ft_0222,fednow liquidity management credit union,informational,informational,cross_border_payments,fednow,false
+ft_0223,tigerbeetle financial accounting database architecture,informational,informational,fintech_infrastructure,baas_ledger,false
+ft_0224,circle vs paxos enterprise minting,commercial,informational,stablecoins,paxos,false
+ft_0225,usdc vs eurc multi currency treasury,commercial,informational,treasury_yield,eurc,false
+ft_0226,b2b stablecoin payment providers europe,commercial,informational,cross_border_payments,mica,false
+ft_0227,institutional stablecoin onramp providers,commercial,informational,wallets_exchanges,on_off_ramps,false
+ft_0228,cross border contractor payout platforms,commercial,informational,cross_border_payments,wise_fx,false
+ft_0229,automated kyb verification tools,commercial,informational,compliance_regulation,kyb_aml,false
+ft_0230,enterprise mpc wallet vendors,commercial,informational,wallets_exchanges,fireblocks_custody,false
+ft_0231,embedded banking sponsor bank partners,commercial,informational,fintech_infrastructure,baas_ledger,false
+ft_0232,yield bearing stablecoins safety ranking,commercial,informational,treasury_yield,usde,false
+ft_0233,cross chain stablecoin bridges security audit,commercial,informational,fintech_infrastructure,cctp_bridging,false
+ft_0234,sepa instant banking partners,commercial,informational,cross_border_payments,sepa,false
+ft_0235,same day ach api providers,commercial,informational,fintech_infrastructure,ach,false
+ft_0236,usdc to ngn bank payout,transactional,transactional,cross_border_payments,on_off_ramps,false
+ft_0237,eurc to usd treasury swap,transactional,transactional,wallets_exchanges,eurc,false
+ft_0238,circle mint business application,transactional,transactional,stablecoins,usdc,false
+ft_0239,usdt corporate settlement onboarding,transactional,transactional,cross_border_payments,usdt,false
+ft_0240,pyusd merchant checkout plugin,transactional,transactional,fintech_infrastructure,pyusd,false
+ft_0241,dai treasury vault setup,transactional,transactional,treasury_yield,dai,false
+ft_0242,tokenized t-bill kyc onboarding,transactional,transactional,treasury_yield,treasury_tbills,false
+ft_0243,fednow sponsor bank inquiry,transactional,transactional,fintech_infrastructure,fednow,false
+ft_0244,stripe connect express onboarding,transactional,transactional,fintech_infrastructure,stripe,false
+ft_0245,wise business account setup,transactional,transactional,cross_border_payments,wise_fx,false
+ft_0246,fireblocks sandbox workspace,transactional,transactional,wallets_exchanges,fireblocks_custody,false
+ft_0247,bridge virtual account creation,transactional,transactional,fintech_infrastructure,bridge_orchestration,false
+ft_0248,circle developer console,navigational,navigational,fintech_infrastructure,usdc,false
+ft_0249,tether transparency attestation,navigational,navigational,stablecoins,usdt,false
+ft_0250,paxos trust company charter,navigational,navigational,compliance_regulation,paxos,false
+ft_0251,blackrock buidl etherscan,navigational,navigational,treasury_yield,treasury_tbills,false
+ft_0252,esma register crypto asset service providers,navigational,navigational,compliance_regulation,mica,false
+ft_0253,nacha ach rules online,navigational,navigational,compliance_regulation,ach,false
+ft_0254,swift gpi tracker,navigational,navigational,cross_border_payments,swift,false
+ft_0255,stripe crypto docs,navigational,navigational,fintech_infrastructure,stripe,false
+ft_0256,adyen api status,navigational,navigational,fintech_infrastructure,adyen,false
+ft_0257,airwallex help center,navigational,navigational,cross_border_payments,wise_fx,false
+ft_0258,chainalysis reactor,navigational,navigational,compliance_regulation,kyb_aml,false
+ft_0259,bridge xyz changelog,navigational,navigational,fintech_infrastructure,bridge_orchestration,false
+ft_0520,understanding how does usdc maintain its dollar peg,informational,informational,stablecoins,usdc,true
+ft_0521,overview of is usdc safer than bank deposits,informational,informational,stablecoins,usdc,true
+ft_0522,usdc settlement finality time on base vs solana explained,informational,informational,stablecoins,usdc,true
+ft_0523,top institutional usdc custody providers for fintechs,commercial,informational,stablecoins,usdc,true
+ft_0524,usdc vs swift wire cost comparison for fintechs,commercial,informational,cross_border_payments,usdc,true
+ft_0525,buy usdc with ach zero fee instant,transactional,transactional,wallets_exchanges,usdc,true
+ft_0526,integrate usdc checkout api instant,transactional,transactional,fintech_infrastructure,usdc,true
+ft_0527,send usdc cross border supplier payment instant,transactional,transactional,cross_border_payments,usdc,true
+ft_0528,official circle usdc transparency page,navigational,navigational,stablecoins,usdc,true
+ft_0529,official circle developer docs usdc cctp,navigational,navigational,fintech_infrastructure,usdc,true
+ft_0530,official circle mint portal login,navigational,navigational,stablecoins,usdc,true
+ft_0531,guide to how tether usdt backing works,informational,informational,stablecoins,usdt,true
+ft_0532,explained: why does usdt trade above or below 1 dollar,informational,informational,stablecoins,usdt,true
+ft_0533,cheapest network to send usdt for fintechs,commercial,informational,cross_border_payments,usdt,true
+ft_0534,best business wallet for usdt payouts for fintechs,commercial,informational,wallets_exchanges,usdt,true
+ft_0535,usdt vs eurc for vendor payments for fintechs,commercial,informational,cross_border_payments,usdt,true
+ft_0536,usdt merchant payment gateway comparison for fintechs,commercial,informational,fintech_infrastructure,usdt,true
+ft_0537,swap usdt to local currency nigeria instant,transactional,transactional,wallets_exchanges,usdt,true
+ft_0538,accept usdt payments on ecommerce store instant,transactional,transactional,fintech_infrastructure,usdt,true
+ft_0539,buy usdt with corporate debit card instant,transactional,transactional,wallets_exchanges,usdt,true
+ft_0540,official tether transparency reserves report,navigational,navigational,stablecoins,usdt,true
+ft_0541,official tether io account login,navigational,navigational,wallets_exchanges,usdt,true
+ft_0542,official usdt tronscan contract tracker,navigational,navigational,stablecoins,usdt,true
+ft_0543,understanding what is eurc euro stablecoin,informational,informational,stablecoins,eurc,true
+ft_0544,euro stablecoin adoption in sepa zone explained,informational,informational,stablecoins,eurc,true
+ft_0545,overview of how euro backed stablecoins handle negative rates,informational,informational,treasury_yield,eurc,true
+ft_0546,eurc vs eurt liquidity comparison for fintechs,commercial,informational,stablecoins,eurc,true
+ft_0547,top options for best mica compliant euro stablecoins 2026,commercial,informational,compliance_regulation,eurc,true
+ft_0548,convert eurc to usdc onchain instant,transactional,transactional,wallets_exchanges,eurc,true
+ft_0549,settle european invoices in eurc instant,transactional,transactional,cross_border_payments,eurc,true
+ft_0550,overview of how pyusd stablecoin works on solana,informational,informational,stablecoins,pyusd,true
+ft_0551,who issues pyusd for paypal explained,informational,informational,stablecoins,pyusd,true
+ft_0552,pyusd freeze and wipe contract functions explained explained,informational,informational,compliance_regulation,pyusd,true
+ft_0553,pyusd vs usdc for consumer checkout for fintechs,commercial,informational,stablecoins,pyusd,true
+ft_0554,pyusd rewards rate vs high yield savings for fintechs,commercial,informational,treasury_yield,pyusd,true
+ft_0555,buy pyusd in paypal app instant,transactional,transactional,wallets_exchanges,pyusd,true
+ft_0556,official paypal pyusd terms and conditions,navigational,navigational,compliance_regulation,pyusd,true
+ft_0557,official paxos pyusd attestation page,navigational,navigational,stablecoins,pyusd,true
+ft_0558,dai savings rate ssr mechanism explained explained,informational,informational,treasury_yield,dai,true
+ft_0559,explained: what changed between dai and usds,informational,informational,stablecoins,dai,true
+ft_0560,dai vs usdc for corporate treasury risk for fintechs,commercial,informational,treasury_yield,dai,true
+ft_0561,compare decentralized stablecoins comparison 2026,commercial,informational,stablecoins,dai,true
+ft_0562,deposit dai into sky savings rate instant,transactional,transactional,treasury_yield,dai,true
+ft_0563,mint dai against tokenized t-bills instant,transactional,transactional,treasury_yield,dai,true
+ft_0564,official sky money portal login,navigational,navigational,treasury_yield,dai,true
+ft_0565,understanding how delta neutral synthetic dollar usde works,informational,informational,stablecoins,usde,true
+ft_0566,funding rate risk in yield bearing stablecoins explained,informational,informational,treasury_yield,usde,true
+ft_0567,ethena usde vs tokenized money market funds for fintechs,commercial,informational,treasury_yield,usde,true
+ft_0568,highest risk adjusted stablecoin yields for fintechs,commercial,informational,treasury_yield,usde,true
+ft_0569,stake usde for susde instant,transactional,transactional,treasury_yield,usde,true
+ft_0570,official ethena labs dashboard,navigational,navigational,treasury_yield,usde,true
+ft_0571,ripple rlusd stablecoin use cases explained,informational,informational,cross_border_payments,rlusd,true
+ft_0572,nydfs trust charter for rlusd explained explained,informational,informational,compliance_regulation,rlusd,true
+ft_0573,enable rlusd payouts in enterprise treasury instant,transactional,transactional,cross_border_payments,rlusd,true
+ft_0574,official ripple rlusd transparency portal,navigational,navigational,stablecoins,rlusd,true
+ft_0575,guide to what is paxos global dollar usdg,informational,informational,stablecoins,paxos,true
+ft_0576,understanding how nydfs regulates fiat backed stablecoins,informational,informational,compliance_regulation,paxos,true
+ft_0577,paxos vs circle institutional issuer comparison for fintechs,commercial,informational,stablecoins,paxos,true
+ft_0578,open paxos institutional settlement account instant,transactional,transactional,fintech_infrastructure,paxos,true
+ft_0579,understanding what are tokenized treasury bills,informational,informational,treasury_yield,treasury_tbills,true
+ft_0580,explained: how corporate treasurers earn yield on idle cash,informational,informational,treasury_yield,treasury_tbills,true
+ft_0581,ondo usdy vs blackrock buidl vs franklin benji for fintechs,commercial,informational,treasury_yield,treasury_tbills,true
+ft_0582,best yield bearing stablecoins for fintech startups for fintechs,commercial,informational,treasury_yield,treasury_tbills,true
+ft_0583,tokenized t-bill platform fees comparison for fintechs,commercial,informational,treasury_yield,treasury_tbills,true
+ft_0584,invest corporate treasury in tokenized t-bills instant,transactional,transactional,treasury_yield,treasury_tbills,true
+ft_0585,redeem buidl tokens to usdc instant instant,transactional,transactional,treasury_yield,treasury_tbills,true
+ft_0586,official ondo finance institutional login,navigational,navigational,treasury_yield,treasury_tbills,true
+ft_0587,eu mica stablecoin rules summary explained,informational,informational,compliance_regulation,mica,true
+ft_0588,difference between emt and art under mica explained,informational,informational,compliance_regulation,mica,true
+ft_0589,mica transaction cap for non euro stablecoins explained,informational,informational,compliance_regulation,mica,true
+ft_0590,mica compliance software vendors for exchanges for fintechs,commercial,informational,compliance_regulation,mica,true
+ft_0591,best emi license jurisdictions in europe for fintechs,commercial,informational,compliance_regulation,mica,true
+ft_0592,file mica whitepaper notification instant,transactional,transactional,compliance_regulation,mica,true
+ft_0593,official esma mica register search,navigational,navigational,compliance_regulation,mica,true
+ft_0594,us federal stablecoin bill reserve requirements explained,informational,informational,compliance_regulation,us_stablecoin_law,true
+ft_0595,state vs federal charter for stablecoin issuers explained,informational,informational,compliance_regulation,us_stablecoin_law,true
+ft_0596,can non banks issue payment stablecoins in the us explained,informational,informational,compliance_regulation,us_stablecoin_law,true
+ft_0597,official occ interpretive letter crypto custody pdf,navigational,navigational,compliance_regulation,us_stablecoin_law,true
+ft_0598,overview of what is crypto travel rule for vasps,informational,informational,compliance_regulation,kyb_aml,true
+ft_0599,chainalysis vs trm labs vs elliptic pricing for fintechs,commercial,informational,compliance_regulation,kyb_aml,true
+ft_0600,best kyb api for global fintech startups for fintechs,commercial,informational,compliance_regulation,kyb_aml,true
+ft_0601,notabene vs sygna travel rule solution for fintechs,commercial,informational,compliance_regulation,kyb_aml,true
+ft_0602,integrate wallet screening api instant,transactional,transactional,compliance_regulation,kyb_aml,true
+ft_0603,official trm labs login,navigational,navigational,compliance_regulation,kyb_aml,true
+ft_0604,official persona kyb dashboard,navigational,navigational,compliance_regulation,kyb_aml,true
+ft_0605,understanding how stripe stablecoin payouts work,informational,informational,fintech_infrastructure,stripe,true
+ft_0606,stripe crypto onramp supported countries explained,informational,informational,wallets_exchanges,stripe,true
+ft_0607,stripe vs adyen cross border pricing for fintechs,commercial,informational,fintech_infrastructure,stripe,true
+ft_0608,create stripe treasury financial account instant,transactional,transactional,treasury_yield,stripe,true
+ft_0609,official stripe dashboard login,navigational,navigational,fintech_infrastructure,stripe,true
+ft_0610,official stripe api reference webhooks,navigational,navigational,fintech_infrastructure,stripe,true
+ft_0611,understanding what is interchange plus pricing in acquiring,informational,informational,fintech_infrastructure,adyen,true
+ft_0612,explained: how network tokenization improves auth rates,informational,informational,fintech_infrastructure,adyen,true
+ft_0613,adyen vs checkout.com for global enterprise for fintechs,commercial,informational,fintech_infrastructure,adyen,true
+ft_0614,request adyen enterprise pricing quote instant,transactional,transactional,fintech_infrastructure,adyen,true
+ft_0615,official adyen customer area login,navigational,navigational,fintech_infrastructure,adyen,true
+ft_0616,official adyen docs drop-in integration,navigational,navigational,fintech_infrastructure,adyen,true
+ft_0617,overview of how multi currency virtual ibans work,informational,informational,cross_border_payments,wise_fx,true
+ft_0618,mid market fx rate vs correspondent banking markup explained,informational,informational,cross_border_payments,wise_fx,true
+ft_0619,wise business vs airwallex vs mercury for fintechs,commercial,informational,cross_border_payments,wise_fx,true
+ft_0620,cheapest way to pay international contractors in usd for fintechs,commercial,informational,cross_border_payments,wise_fx,true
+ft_0621,enable open multi currency business account online,transactional,transactional,cross_border_payments,wise_fx,true
+ft_0622,official wise business sign in,navigational,navigational,cross_border_payments,wise_fx,true
+ft_0623,official airwallex web app login,navigational,navigational,cross_border_payments,wise_fx,true
+ft_0624,fednow vs rtp settlement limits explained,informational,informational,cross_border_payments,fednow,true
+ft_0625,guide to is fednow available 24/7 for fintechs,informational,informational,cross_border_payments,fednow,true
+ft_0626,best fednow sponsor banks for fintech apps for fintechs,commercial,informational,fintech_infrastructure,fednow,true
+ft_0627,official federal reserve fednow service status,navigational,navigational,cross_border_payments,fednow,true
+ft_0628,sepa instant credit transfer cutoff and limits explained,informational,informational,cross_border_payments,sepa,true
+ft_0629,eu instant payments regulation mandatory deadline explained,informational,informational,compliance_regulation,sepa,true
+ft_0630,best iban provider for european fintech for fintechs,commercial,informational,fintech_infrastructure,sepa,true
+ft_0631,automate sepa instant payouts api instant,transactional,transactional,fintech_infrastructure,sepa,true
+ft_0632,official epc sepa rulebook download,navigational,navigational,compliance_regulation,sepa,true
+ft_0633,ach return codes r01 r02 r10 explained explained,informational,informational,fintech_infrastructure,ach,true
+ft_0634,guide to how long does same day ach take to settle,informational,informational,cross_border_payments,ach,true
+ft_0635,ach vs wire transfer vs stablecoin costs for fintechs,commercial,informational,cross_border_payments,ach,true
+ft_0636,best ach payment processor for saas b2b for fintechs,commercial,informational,fintech_infrastructure,ach,true
+ft_0637,understanding what is swift gpi tracking uetr,informational,informational,cross_border_payments,swift,true
+ft_0638,iso 20022 migration impact on cross border wires explained,informational,informational,cross_border_payments,swift,true
+ft_0639,swift gpi vs stablecoin rails settlement speed for fintechs,commercial,informational,cross_border_payments,swift,true
+ft_0640,alternatives to swift for emerging market payouts for fintechs,commercial,informational,cross_border_payments,swift,true
+ft_0641,send international wire transfer corporate account instant,transactional,transactional,cross_border_payments,swift,true
+ft_0642,official swift bic code lookup tool,navigational,navigational,cross_border_payments,swift,true
+ft_0643,overview of what is stablecoin payment orchestration,informational,informational,fintech_infrastructure,bridge_orchestration,true
+ft_0644,bridge xyz vs zero hash vs bvnk for fintechs,commercial,informational,fintech_infrastructure,bridge_orchestration,true
+ft_0645,launch virtual usd account with stablecoin settlement instant,transactional,transactional,fintech_infrastructure,bridge_orchestration,true
+ft_0646,official bridge api sandbox keys,navigational,navigational,fintech_infrastructure,bridge_orchestration,true
+ft_0647,understanding what is mpc wallet security for institutions,informational,informational,wallets_exchanges,fireblocks_custody,true
+ft_0648,multisig vs mpc custody for fintech treasury for fintechs,commercial,informational,wallets_exchanges,fireblocks_custody,true
+ft_0649,official fireblocks console login,navigational,navigational,wallets_exchanges,fireblocks_custody,true
+ft_0650,overview of how local payment rails connect to usdc liquidity,informational,informational,cross_border_payments,on_off_ramps,true
+ft_0651,moonpay vs transak vs alchemy pay fees for fintechs,commercial,informational,wallets_exchanges,on_off_ramps,true
+ft_0652,best stablecoin offramp for africa and latam for fintechs,commercial,informational,cross_border_payments,on_off_ramps,true
+ft_0653,official yellow card api documentation,navigational,navigational,fintech_infrastructure,on_off_ramps,true
+ft_0654,guide to what is banking as a service baas architecture,informational,informational,fintech_infrastructure,baas_ledger,true
+ft_0655,double entry ledger design for fintech wallets explained,informational,informational,fintech_infrastructure,baas_ledger,true
+ft_0656,modern treasury vs tigerbeetle vs formance for fintechs,commercial,informational,fintech_infrastructure,baas_ledger,true
+ft_0657,burn and mint vs lock and mint stablecoin bridging explained,informational,informational,stablecoins,cctp_bridging,true
+ft_0658,guide to how circle cctp eliminates wrapped asset risk,informational,informational,stablecoins,cctp_bridging,true
+ft_0659,bridge usdc from ethereum to arbitrum low cost instant,transactional,transactional,wallets_exchanges,cctp_bridging,true
+ft_0660,official chainlink ccip explorer,navigational,navigational,fintech_infrastructure,cctp_bridging,true
+ft_0661,fintech compliance software for fintechs,commercial,informational,compliance_regulation,kyb_aml,true
+ft_0662,circle api pricing for fintechs,commercial,informational,fintech_infrastructure,usdc,true
+ft_0663,b2b stablecoin payouts for fintechs,commercial,informational,cross_border_payments,bridge_orchestration,true
+ft_0664,cross border wire cost explained,informational,informational,cross_border_payments,swift,true
+ft_0665,usdc depeg march 2023 silicon valley bank explained,informational,informational,stablecoins,usdc,true
+ft_0666,usdt tron energy fee savings explained,informational,informational,stablecoins,usdt,true
+ft_0667,eurc liquidity pools base aerodrome explained,informational,informational,stablecoins,eurc,true
+ft_0668,pyusd solana token extensions confidential transfers explained,informational,informational,stablecoins,pyusd,true
+ft_0669,ethena susde negative funding risk explained,informational,informational,treasury_yield,usde,true
+ft_0670,rlusd enterprise liquidity corridors explained,informational,informational,cross_border_payments,rlusd,true
+ft_0671,genius act state vs federal stablecoin threshold explained,informational,informational,compliance_regulation,us_stablecoin_law,true
+ft_0672,vasp travel rule threshold fatf explained,informational,informational,compliance_regulation,kyb_aml,true
+ft_0673,stripe bridge stablecoin acquisition rationale explained,informational,informational,fintech_infrastructure,stripe,true
+ft_0674,iso 20022 swift pacs.008 remittance fields explained,informational,informational,cross_border_payments,swift,true
+ft_0675,fednow liquidity management credit union explained,informational,informational,cross_border_payments,fednow,true
+ft_0676,tigerbeetle financial accounting database architecture explained,informational,informational,fintech_infrastructure,baas_ledger,true
+ft_0677,circle vs paxos enterprise minting for fintechs,commercial,informational,stablecoins,paxos,true
+ft_0678,usdc vs eurc multi currency treasury for fintechs,commercial,informational,treasury_yield,eurc,true
+ft_0679,b2b stablecoin payment providers europe for fintechs,commercial,informational,cross_border_payments,mica,true
+ft_0680,institutional stablecoin onramp providers for fintechs,commercial,informational,wallets_exchanges,on_off_ramps,true
+ft_0681,cross border contractor payout platforms for fintechs,commercial,informational,cross_border_payments,wise_fx,true
+ft_0682,enterprise mpc wallet vendors for fintechs,commercial,informational,wallets_exchanges,fireblocks_custody,true
+ft_0683,embedded banking sponsor bank partners for fintechs,commercial,informational,fintech_infrastructure,baas_ledger,true
+ft_0684,yield bearing stablecoins safety ranking for fintechs,commercial,informational,treasury_yield,usde,true
+ft_0685,cross chain stablecoin bridges security audit for fintechs,commercial,informational,fintech_infrastructure,cctp_bridging,true
+ft_0686,same day ach api providers for fintechs,commercial,informational,fintech_infrastructure,ach,true
+ft_0687,usdc to ngn bank payout instant,transactional,transactional,cross_border_payments,on_off_ramps,true
+ft_0688,eurc to usd treasury swap instant,transactional,transactional,wallets_exchanges,eurc,true
+ft_0689,circle mint business application instant,transactional,transactional,stablecoins,usdc,true
+ft_0690,pyusd merchant checkout plugin instant,transactional,transactional,fintech_infrastructure,pyusd,true
+ft_0691,tokenized t-bill kyc onboarding instant,transactional,transactional,treasury_yield,treasury_tbills,true
+ft_0692,fednow sponsor bank inquiry instant,transactional,transactional,fintech_infrastructure,fednow,true
+ft_0693,stripe connect express onboarding instant,transactional,transactional,fintech_infrastructure,stripe,true
+ft_0694,wise business account setup instant,transactional,transactional,cross_border_payments,wise_fx,true
+ft_0695,fireblocks sandbox workspace instant,transactional,transactional,wallets_exchanges,fireblocks_custody,true
+ft_0696,bridge virtual account creation instant,transactional,transactional,fintech_infrastructure,bridge_orchestration,true
+ft_0697,official tether transparency attestation,navigational,navigational,stablecoins,usdt,true
+ft_0698,official esma register crypto asset service providers,navigational,navigational,compliance_regulation,mica,true
+ft_0699,official swift gpi tracker,navigational,navigational,cross_border_payments,swift,true
+ft_0700,official stripe crypto docs,navigational,navigational,fintech_infrastructure,stripe,true
+ft_0701,official bridge xyz changelog,navigational,navigational,fintech_infrastructure,bridge_orchestration,true
