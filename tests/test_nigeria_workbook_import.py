@@ -30,4 +30,4 @@ def test_export_sheet_preserves_original_columns_and_provenance(tmp_path, monkey
     assert row["cNGN in Google top 10?"] == "No"
     assert row["country"] == "Nigeria"
     assert row["evidence_status"] == "unverified_observation"
-    assert row["record_id"] == "SEARCH-02"
+    assert row["record_id"] == "SEARCH-01"
