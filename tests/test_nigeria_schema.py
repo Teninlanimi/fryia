@@ -58,3 +58,17 @@ def test_cngn_metric_rejects_other_asset():
         "verification_status": "unreviewed",
     }
     assert "The initial baseline metrics file is reserved for cNGN; use the market dataset for other assets" in validate_metric_record(record)
+
+
+def test_cngn_metric_accepts_symbol_case_insensitively():
+    record = {
+        "metric_id": "c-002",
+        "asset_symbol": "cNGN",
+        "metric_name": "circulating_supply",
+        "metric_value": 100,
+        "unit": "cNGN",
+        "observed_at": "2026-12-11T10:00:00Z",
+        "source_url": "https://example.org",
+        "verification_status": "unreviewed",
+    }
+    assert validate_metric_record(record) == []
