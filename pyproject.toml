@@ -3,6 +3,9 @@ name = "seo-intent-cannibalization"
 version = "0.1.0"
 description = "Stablecoin & Fintech SEO Search Intent and Keyword Cannibalization ML System"
 requires-python = ">=3.11"
+dependencies = [
+    "Flask>=3.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
