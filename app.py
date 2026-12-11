@@ -24,6 +24,30 @@ from src.models.lightweight_inference import (
 
 app = Flask(__name__)
 
+NIGERIA_DATA_DIR = PROJECT_ROOT / "data" / "nigeria" / "benchmarks"
+CNGN_ISSUER_SNAPSHOT = {"as_of": "10 December 2026", "circulation": "~₦4.0B", "reserves": "₦3,997,059,832.051", "holders": "16,507", "total_traded_volume": "~₦815.9B", "volume_24h": "~₦11.3B", "on_chain_transactions": "742,519", "source": "https://www.cngn.co/transparency", "caveat": "Issuer-published dashboard figures; holder addresses are not verified unique people."}
+
+def read_nigeria_csv(filename: str) -> list[dict[str, str]]:
+    path = NIGERIA_DATA_DIR / filename
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8-sig", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+def build_nigeria_payload() -> dict[str, object]:
+    search_rows = read_nigeria_csv("cngn_search_audit_index_2026-12-07.csv")
+    ai_rows = read_nigeria_csv("cngn_ai_visibility_index_2026-12-07.csv")
+    opportunities = read_nigeria_csv("nigeria_opportunity_scores_2026-12-07.csv")
+    fees = read_nigeria_csv("breet_fee_observations.csv")
+    gaps = sum(1 for row in search_rows if row.get("cngn_google_top10", "").lower() == "no")
+    ai_gaps = sum(1 for row in ai_rows if row.get("mentions_cngn", "").lower() == "no")
+    return {"snapshot": CNGN_ISSUER_SNAPSHOT, "search_rows": search_rows, "search_total": len(search_rows), "search_gaps": gaps, "search_presence": len(search_rows) - gaps, "ai_rows": ai_rows, "ai_total": len(ai_rows), "ai_mentions": len(ai_rows) - ai_gaps, "opportunities": opportunities, "fees": fees, "limitations": ["Opportunity scores are heuristics, not market-size, revenue or adoption predictions.", "No time-matched executable USDT/NGN, USDT/cNGN or cNGN/NGN quotes are available; no cheapest-route claim is made.", "Weekly wallet-funnel data was not supplied, so no adoption trend is inferred.", "Regulatory authorisation for a specific issuer or service provider must be checked directly; directory listings are not proof of authorisation."]}
+
+@app.route("/api/nigeria", methods=["GET"])
+def api_nigeria():
+    return jsonify(build_nigeria_payload())
+
+
 SAMPLE_QUERIES = [
     "what is usdc reserve attestation",
     "usdc vs pyusd enterprise settlement fees",
@@ -92,6 +116,7 @@ def index():
         sample_queries="\n".join(SAMPLE_QUERIES),
         sites=sites,
         summary=summary,
+        nigeria=build_nigeria_payload(),
     )
 
 
