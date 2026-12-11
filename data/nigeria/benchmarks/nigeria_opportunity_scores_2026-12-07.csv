@@ -1,0 +1,7 @@
+cluster,search_queries,search_gap_rate,ai_responses,ai_gap_rate,business_weight,opportunity_score,score_type
+off_ramp,3,1.0,2,1.0,1.0,100.0,heuristic_not_prediction
+merchant_acceptance,1,1.0,2,1.0,1.0,100.0,heuristic_not_prediction
+remittance,2,1.0,0,,0.8,80.0,heuristic_not_prediction
+savings,3,0.6667,0,,0.5,33.33,heuristic_not_prediction
+trust,5,0.2,4,0.0,0.9,10.8,heuristic_not_prediction
+learning,11,0.1818,2,0.0,0.7,7.64,heuristic_not_prediction
