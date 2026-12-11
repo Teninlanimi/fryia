@@ -1,36 +1,28 @@
-"""Streamlit application for Stablecoin & Fintech SEO Intent & Cannibalization Auditing."""
+"""Fryia Flask web application & serverless entrypoint for Vercel deployment."""
 
 from __future__ import annotations
 
+import csv
 import json
 import sys
 from pathlib import Path
 
-import joblib
-import numpy as np
-import pandas as pd
-import streamlit as st
-from sklearn.cluster import AgglomerativeClustering
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_distances
+from flask import Flask, jsonify, render_template, request
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.config import ARTIFACTS_DIR, FINTECH_GSC_PATH
-from src.data.gsc_loader import load_gsc_csv
-from src.features.cannibalization_features import (
-    CANNIBALIZATION_FEATURE_COLUMNS,
-    build_cannibalization_clusters,
+from src.models.lightweight_inference import (
+    LIGHTWEIGHT_MODEL_PATH,
+    LightweightSEOModels,
+    audit_gsc_rows,
+    cluster_queries_pure_python,
+    parse_gsc_csv_rows,
 )
-from src.models.cannibalization_model import recommend_seo_action
 
-st.set_page_config(
-    page_title="Stablecoin & Fintech SEO Intelligence",
-    page_icon="🪙",
-    layout="wide",
-)
+app = Flask(__name__)
 
 SAMPLE_QUERIES = [
     "what is usdc reserve attestation",
@@ -45,245 +37,142 @@ SAMPLE_QUERIES = [
     "buy usdc with ach zero fee",
 ]
 
-
-@st.cache_resource
-def load_artifacts():
-    intent_model = joblib.load(ARTIFACTS_DIR / "intent_model.joblib")
-    cannibal_model = joblib.load(ARTIFACTS_DIR / "cannibalization_model.joblib")
-    summary = json.loads((ARTIFACTS_DIR / "evaluation_summary.json").read_text(encoding="utf-8"))
-    return intent_model, cannibal_model, summary
+_MODELS: LightweightSEOModels | None = None
+_SUMMARY: dict[str, object] | None = None
+_BUILTIN_GSC_ROWS: list[dict[str, object]] | None = None
 
 
-def cluster_queries_by_similarity(queries: list[str], distance_threshold: float = 0.72) -> list[int]:
-    """Group semantically/lexically related queries into content clusters."""
-    if len(queries) <= 1:
-        return [0] * len(queries)
-    vec = TfidfVectorizer(ngram_range=(1, 2), analyzer="word", lowercase=True)
-    mat = vec.fit_transform(queries)
-    dist = cosine_distances(mat)
-    clustering = AgglomerativeClustering(
-        n_clusters=None,
-        metric="precomputed",
-        linkage="average",
-        distance_threshold=distance_threshold,
-    )
-    return clustering.fit_predict(dist).tolist()
+def get_models() -> LightweightSEOModels:
+    global _MODELS
+    if _MODELS is None:
+        _MODELS = LightweightSEOModels(LIGHTWEIGHT_MODEL_PATH)
+    return _MODELS
 
 
-def main() -> None:
-    st.title("Stablecoin & Fintech SEO Intelligence")
-    st.caption(
-        "Calibrated Search Intent Classification, Semantic Keyword Clustering & GSC Keyword Cannibalization Auditing"
-    )
+def get_summary() -> dict[str, object]:
+    global _SUMMARY
+    if _SUMMARY is None:
+        _SUMMARY = json.loads((ARTIFACTS_DIR / "evaluation_summary.json").read_text(encoding="utf-8"))
+    return _SUMMARY
 
-    if not (ARTIFACTS_DIR / "intent_model.joblib").exists():
-        st.error("Trained model artifacts not found. Run `python scripts/run_pipeline.py` first.")
-        return
 
-    intent_model, cannibal_model, summary = load_artifacts()
-    classes = [str(c) for c in intent_model.classes_]
-
-    tab_intent, tab_cannibal, tab_eval = st.tabs(
-        [
-            "1. Search Intent & Keyword Clustering",
-            "2. GSC Cannibalization & Query-Page Audit",
-            "3. Honest Evaluation & Leakage Audit",
-        ]
-    )
-
-    # --- TAB 1: Intent Classification & Clustering ---
-    with tab_intent:
-        st.subheader("Bulk Query Intent Classification & Topic Clustering")
-        col_left, col_right = st.columns([2, 1])
-
-        with col_left:
-            raw_text = st.text_area(
-                "Enter stablecoin / fintech search queries (one per line):",
-                value="\n".join(SAMPLE_QUERIES),
-                height=220,
-            )
-        with col_right:
-            uploaded_kw = st.file_uploader(
-                "Or upload a CSV with a `query` column", type=["csv"], key="kw_upload"
-            )
-            dist_thresh = st.slider(
-                "Clustering distance threshold (lower = tighter clusters)",
-                min_value=0.40,
-                max_value=0.90,
-                value=0.72,
-                step=0.02,
-            )
-
-        queries: list[str] = []
-        if uploaded_kw is not None:
-            kw_df = pd.read_csv(uploaded_kw)
-            col_name = next((c for c in kw_df.columns if c.strip().lower() in {"query", "keyword"}), None)
-            if col_name is None:
-                st.warning("Uploaded CSV must contain a `query` or `keyword` column.")
-            else:
-                queries = kw_df[col_name].dropna().astype(str).str.strip().tolist()
-        else:
-            queries = [line.strip() for line in raw_text.splitlines() if line.strip()]
-
-        if queries:
-            preds = intent_model.predict(queries)
-            proba = intent_model.predict_proba(queries)
-            clusters = cluster_queries_by_similarity(queries, distance_threshold=dist_thresh)
-
-            out_rows = []
-            for idx, q in enumerate(queries):
-                row_p = proba[idx]
-                top_conf = float(np.max(row_p))
-                row_dict = {
-                    "query": q,
-                    "predicted_intent": str(preds[idx]),
-                    "confidence": round(top_conf, 3),
-                    "topic_cluster": f"Cluster {clusters[idx] + 1}",
+def get_builtin_gsc_rows() -> list[dict[str, object]]:
+    global _BUILTIN_GSC_ROWS
+    if _BUILTIN_GSC_ROWS is None:
+        with FINTECH_GSC_PATH.open("r", encoding="utf-8") as fh:
+            _BUILTIN_GSC_ROWS = [
+                {
+                    "site_id": row["site_id"],
+                    "query": row["query"],
+                    "page": row["page"],
+                    "page_title": row["page_title"],
+                    "page_type": row["page_type"],
+                    "clicks": float(row["clicks"]),
+                    "impressions": float(row["impressions"]),
+                    "ctr": float(row["ctr"]),
+                    "position": float(row["position"]),
                 }
-                for c_idx, cls_name in enumerate(classes):
-                    row_dict[f"p_{cls_name}"] = round(float(row_p[c_idx]), 3)
-                out_rows.append(row_dict)
-
-            result_df = pd.DataFrame(out_rows)
-            m1, m2, m3 = st.columns(3)
-            m1.metric("Queries Analyzed", len(result_df))
-            m2.metric("Distinct Topic Clusters", result_df["topic_cluster"].nunique())
-            m3.metric("Avg Confidence", f"{result_df['confidence'].mean():.1%}")
-
-            st.dataframe(result_df, use_container_width=True, hide_index=True)
-            st.download_button(
-                "Download Intent & Cluster CSV",
-                data=result_df.to_csv(index=False).encode("utf-8"),
-                file_name="fintech_intent_clusters.csv",
-                mime="text/csv",
-            )
-
-    # --- TAB 2: GSC Cannibalization & Query-Page Audit ---
-    with tab_cannibal:
-        st.subheader("Google Search Console Cannibalization & Intent-Mismatch Audit")
-        c1, c2 = st.columns([2, 1])
-        with c1:
-            gsc_file = st.file_uploader(
-                "Upload GSC Query+Page CSV (`query`, `page`, `clicks`, `impressions`, `position`)",
-                type=["csv"],
-                key="gsc_upload",
-            )
-        with c2:
-            min_impr = st.number_input("Minimum cluster impressions", min_value=0, value=100, step=50)
-
-        if gsc_file is not None:
-            gsc_df = load_gsc_csv(gsc_file)
-            source_label = "Uploaded GSC Export"
-        else:
-            gsc_df = pd.read_csv(FINTECH_GSC_PATH)
-            sites = sorted(gsc_df["site_id"].unique().tolist())
-            selected_site = st.selectbox("Sample Fintech Site", ["All Sites (12)"] + sites)
-            if selected_site != "All Sites (12)":
-                gsc_df = gsc_df[gsc_df["site_id"] == selected_site].copy()
-            source_label = f"Built-in Fintech GSC Benchmark ({selected_site})"
-
-        cluster_df = build_cannibalization_clusters(gsc_df, intent_predictor=intent_model)
-        cluster_df = cluster_df[cluster_df["total_impressions"] >= min_impr].reset_index(drop=True)
-
-        if len(cluster_df) == 0:
-            st.info("No query clusters meet the minimum impression threshold.")
-        else:
-            X_feat = cluster_df[CANNIBALIZATION_FEATURE_COLUMNS].astype(float)
-            risk_probs = cannibal_model.predict_proba(X_feat)[:, 1]
-            cluster_df["cannibalization_risk"] = np.round(risk_probs, 3)
-            cluster_df["priority_score"] = np.round(
-                risk_probs * np.log1p(cluster_df["total_impressions"]), 2
-            )
-            cluster_df["recommended_action"] = [
-                recommend_seo_action(row, float(prob))
-                for (_, row), prob in zip(cluster_df.iterrows(), risk_probs)
+                for row in csv.DictReader(fh)
             ]
+    return _BUILTIN_GSC_ROWS
 
-            audit_cols = [
-                "site_id",
-                "query",
-                "predicted_intent",
-                "n_urls",
-                "total_impressions",
-                "top_url_impression_share",
-                "hhi",
-                "top_url_intent_mismatch",
-                "cannibalization_risk",
-                "priority_score",
-                "recommended_action",
-                "top_url",
-                "runner_up_url",
-            ]
-            audit_view = (
-                cluster_df[audit_cols]
-                .sort_values("priority_score", ascending=False)
-                .reset_index(drop=True)
-            )
 
-            flagged = int((cluster_df["cannibalization_risk"] >= 0.5).sum())
-            intent_mismatches = int((cluster_df["top_url_intent_mismatch"] >= 0.5).sum())
-            k1, k2, k3, k4 = st.columns(4)
-            k1.metric("Data Source", source_label.split("(")[0].strip())
-            k2.metric("Query Clusters", len(audit_view))
-            k3.metric("Flagged Cannibalized", flagged)
-            k4.metric("Top-URL Intent Mismatches", intent_mismatches)
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "ok", "service": "fryia-seo-ml"})
 
-            st.dataframe(audit_view, use_container_width=True, hide_index=True)
-            st.download_button(
-                "Download Prioritized Cannibalization Audit CSV",
-                data=audit_view.to_csv(index=False).encode("utf-8"),
-                file_name="seo_cannibalization_audit.csv",
-                mime="text/csv",
-            )
 
-    # --- TAB 3: Honest Evaluation & Leakage Audit ---
-    with tab_eval:
-        st.subheader("Honest Evaluation, GroupKFold Splits & Leakage Audit")
-        st.markdown(
-            f"- **Selected Intent Model:** `{summary['best_intent_model']}`  \n"
-            f"- **Selected Cannibalization Model:** `{summary['best_cannibalization_model']}`  \n"
-            "- **Leakage Rule:** Intent models are strictly evaluated via **Entity-Grouped 5-Fold CV** "
-            "on non-paraphrased original queries (zero brand/coin overlap across folds), and cannibalization "
-            "models are evaluated via **Site-Grouped 4-Fold CV** on unseen domains using predicted intents."
-        )
+@app.route("/", methods=["GET"])
+def index():
+    summary = get_summary()
+    gsc_rows = get_builtin_gsc_rows()
+    sites = sorted({str(r["site_id"]) for r in gsc_rows})
+    return render_template(
+        "index.html",
+        sample_queries="\n".join(SAMPLE_QUERIES),
+        sites=sites,
+        summary=summary,
+    )
 
-        col_a, col_b = st.columns(2)
-        with col_a:
-            st.markdown("**Fintech Intent — Honest Entity-Grouped CV**")
-            st.dataframe(
-                pd.DataFrame(summary["fintech_intent_group_cv"]),
-                use_container_width=True,
-                hide_index=True,
-            )
-        with col_b:
-            st.markdown("**Fintech Intent — Inflated Random CV (Leakage Demo)**")
-            st.dataframe(
-                pd.DataFrame(summary["fintech_intent_random_cv"]),
-                use_container_width=True,
-                hide_index=True,
-            )
 
-        col_c, col_d = st.columns(2)
-        with col_c:
-            st.markdown("**External Benchmark: ORCAS-I Gold (Domain-Grouped CV)**")
-            st.dataframe(
-                pd.DataFrame(summary["orcas_gold_group_cv"]),
-                use_container_width=True,
-                hide_index=True,
-            )
-            ood = summary["ood_fintech_to_orcas_stress_test"]
-            st.caption(
-                f"Zero-shot out-of-domain stress test (Fintech -> ORCAS-I Gold): "
-                f"Accuracy={ood['accuracy']:.3f}, Macro-F1={ood['macro_f1']:.3f}"
-            )
-        with col_d:
-            st.markdown("**GSC Cannibalization — Unseen-Site 4-Fold CV**")
-            st.dataframe(
-                pd.DataFrame(summary["cannibalization_site_group_cv"]),
-                use_container_width=True,
-                hide_index=True,
-            )
+@app.route("/api/intent", methods=["POST"])
+def api_intent():
+    data = request.get_json(silent=True) or {}
+    raw_queries = data.get("queries", [])
+    if isinstance(raw_queries, str):
+        queries = [q.strip() for q in raw_queries.splitlines() if q.strip()]
+    elif isinstance(raw_queries, list):
+        queries = [str(q).strip() for q in raw_queries if str(q).strip()]
+    else:
+        return jsonify({"error": "Provide `queries` as a list of strings or newline text."}), 400
+
+    if not queries:
+        return jsonify({"error": "No queries provided."}), 400
+
+    threshold = float(data.get("cluster_threshold", 0.28))
+    models = get_models()
+    preds = models.predict_intent(queries)
+    clusters = cluster_queries_pure_python(queries, threshold=threshold)
+
+    results = []
+    for pred, cid in zip(preds, clusters):
+        results.append({**pred, "topic_cluster": f"Cluster {cid + 1}"})
+
+    return jsonify(
+        {
+            "count": len(results),
+            "distinct_clusters": len(set(clusters)),
+            "results": results,
+        }
+    )
+
+
+@app.route("/api/cannibalization", methods=["POST"])
+def api_cannibalization():
+    models = get_models()
+    if "file" in request.files and request.files["file"].filename:
+        csv_text = request.files["file"].read().decode("utf-8", errors="replace")
+        try:
+            rows = parse_gsc_csv_rows(csv_text)
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+        min_impr = int(request.form.get("min_impressions", 0) or 0)
+        source_label = request.files["file"].filename
+    else:
+        payload = request.get_json(silent=True) or {}
+        if payload.get("csv_text"):
+            try:
+                rows = parse_gsc_csv_rows(str(payload["csv_text"]))
+            except ValueError as exc:
+                return jsonify({"error": str(exc)}), 400
+            source_label = "Uploaded CSV"
+        else:
+            site_id = str(payload.get("site_id", "ALL"))
+            rows = get_builtin_gsc_rows()
+            if site_id and site_id != "ALL":
+                rows = [r for r in rows if str(r["site_id"]) == site_id]
+            source_label = f"Fintech GSC Benchmark ({site_id})"
+        min_impr = int(payload.get("min_impressions", 100) or 0)
+
+    results = audit_gsc_rows(rows, models=models, min_impressions=min_impr)
+    flagged = sum(1 for r in results if float(r["cannibalization_risk"]) >= 0.5)
+    mismatches = sum(1 for r in results if int(r["top_url_intent_mismatch"]) == 1)
+
+    return jsonify(
+        {
+            "source": source_label,
+            "clusters": len(results),
+            "flagged_cannibalized": flagged,
+            "intent_mismatches": mismatches,
+            "results": results,
+        }
+    )
+
+
+@app.route("/api/metrics", methods=["GET"])
+def api_metrics():
+    return jsonify(get_summary())
 
 
 if __name__ == "__main__":
-    main()
+    app.run(debug=False, host="0.0.0.0", port=5000)

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fryia — Stablecoin &amp; Fintech SEO Intelligence</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #19223c;
+      --border: #263356;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: none; padding: 10px 16px;
+      cursor: pointer; font-weight: 600; font-size: 0.92rem; border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 800px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+    .metric { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .metric-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    textarea, select, input[type="number"], input[type="file"] {
+      width: 100%; background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.9rem;
+    }
+    textarea { min-height: 185px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    button.primary {
+      background: var(--accent); color: #04101f; border: none; border-radius: 8px;
+      padding: 10px 18px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    }
+    button.secondary {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: var(--panel-2); white-space: nowrap; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .pill-info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .pill-comm { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .pill-trans { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .pill-nav { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .pill-high { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .pill-low { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; word-break: break-all; }
+    .error-msg { color: #fca5a5; font-size: 0.88rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Fryia — Stablecoin &amp; Fintech SEO Intelligence</h1>
+        <div class="subtitle">Calibrated Search Intent Classification, Topic Clustering &amp; GSC Keyword Cannibalization Auditing</div>
+      </div>
+      <span class="badge">GroupKFold Audited · Pure-Python Serverless</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('intent', this)">1. Search Intent &amp; Clustering</button>
+      <button class="tab-btn" onclick="switchTab('cannibal', this)">2. GSC Cannibalization Audit</button>
+      <button class="tab-btn" onclick="switchTab('eval', this)">3. Honest Evaluation &amp; Leakage Audit</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="tab-intent" class="tab-panel active">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="intent-queries">Stablecoin &amp; Fintech Search Queries (one per line)</label>
+            <textarea id="intent-queries">{{ sample_queries }}</textarea>
+          </div>
+          <div>
+            <label for="cluster-threshold">Semantic Clustering Similarity Threshold (0.10 – 0.80)</label>
+            <input id="cluster-threshold" type="number" value="0.28" min="0.10" max="0.80" step="0.02" />
+            <p class="subtitle" style="margin-top:10px;">
+              Predicts <strong>informational</strong>, <strong>commercial</strong>, <strong>transactional</strong>, or <strong>navigational</strong> intent using query-only word + char n-grams and calibrated Logistic Regression (zero URL leakage).
+            </p>
+            <div class="btn-row">
+              <button class="primary" onclick="runIntent()">Classify &amp; Cluster</button>
+              <button class="secondary" onclick="downloadTableCSV('intent')">Download CSV</button>
+            </div>
+            <div id="intent-error" class="error-msg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4" id="intent-kpis"></div>
+      <div class="card table-wrap">
+        <table id="intent-table">
+          <thead>
+            <tr>
+              <th>Query</th>
+              <th>Predicted Intent</th>
+              <th>Confidence</th>
+              <th>Topic Cluster</th>
+              <th>Probabilities</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-cannibal" class="tab-panel">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="gsc-site">Sample Fintech Site Benchmark (12 Domains)</label>
+            <select id="gsc-site">
+              <option value="ALL">All Fintech Sites (12 Domains)</option>
+              {% for s in sites %}
+              <option value="{{ s }}">{{ s }}</option>
+              {% endfor %}
+            </select>
+            <label for="gsc-file" style="margin-top:12px;">Or Upload Real Google Search Console CSV (<code>query, page, clicks, impressions, position</code>)</label>
+            <input id="gsc-file" type="file" accept=".csv" />
+          </div>
+          <div>
+            <label for="min-impr">Minimum Cluster Impressions</label>
+            <input id="min-impr" type="number" value="100" min="0" step="50" />
+            <div class="btn-row" style="margin-top:16px;">
+              <button class="primary" onclick="runCannibalization()">Run Cannibalization Audit</button>
+              <button class="secondary" onclick="downloadTableCSV('cannibal')">Download Audit CSV</button>
+            </div>
+            <div id="cannibal-error" class="error-msg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4" id="cannibal-kpis"></div>
+      <div class="card table-wrap">
+        <table id="cannibal-table">
+          <thead>
+            <tr>
+              <th>Site</th>
+              <th>Query</th>
+              <th>Intent</th>
+              <th>URLs</th>
+              <th>Impr.</th>
+              <th>Top Share</th>
+              <th>Intent Mismatch</th>
+              <th>Risk</th>
+              <th>Priority</th>
+              <th>Recommended Action</th>
+              <th>Top &amp; Runner-Up URLs</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab-eval" class="tab-panel">
+      <div class="card">
+        <h3 style="margin-top:0;">Evaluation &amp; Leakage Audit Summary</h3>
+        <p class="subtitle">
+          Selected Intent Model: <strong>{{ summary.best_intent_model }}</strong> |
+          Selected Cannibalization Model: <strong>{{ summary.best_cannibalization_model }}</strong><br/>
+          Intent models are evaluated via <strong>5-fold GroupKFold(entity_group)</strong> strictly on non-paraphrased original queries. Cannibalization models are evaluated via <strong>4-fold GroupKFold(site_id)</strong> on unseen domains using predicted intents.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card table-wrap">
+          <h4 style="margin-top:0;">Fintech Intent — Honest Entity-Grouped CV</h4>
+          <table>
+            <thead><tr><th>Model</th><th>Accuracy</th><th>Macro-F1</th><th>ECE</th></tr></thead>
+            <tbody>
+              {% for row in summary.fintech_intent_group_cv %}
+              <tr>
+                <td>{{ row.model }}</td>
+                <td>{{ "%.4f"|format(row.accuracy) }}</td>
+                <td><strong>{{ "%.4f"|format(row.macro_f1) }}</strong></td>
+                <td>{{ "%.4f"|format(row.ece) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card table-wrap">
+          <h4 style="margin-top:0;">Fintech Intent — Inflated Random CV (Leakage Demo)</h4>
+          <table>
+            <thead><tr><th>Model</th><th>Accuracy</th><th>Macro-F1</th><th>ECE</th></tr></thead>
+            <tbody>
+              {% for row in summary.fintech_intent_random_cv %}
+              <tr>
+                <td>{{ row.model }}</td>
+                <td>{{ "%.4f"|format(row.accuracy) }}</td>
+                <td>{{ "%.4f"|format(row.macro_f1) }}</td>
+                <td>{{ "%.4f"|format(row.ece) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card table-wrap">
+          <h4 style="margin-top:0;">External Benchmark: ORCAS-I Gold (Domain-Grouped CV)</h4>
+          <table>
+            <thead><tr><th>Model</th><th>Accuracy</th><th>Macro-F1</th><th>ECE</th></tr></thead>
+            <tbody>
+              {% for row in summary.orcas_gold_group_cv %}
+              <tr>
+                <td>{{ row.model }}</td>
+                <td>{{ "%.4f"|format(row.accuracy) }}</td>
+                <td>{{ "%.4f"|format(row.macro_f1) }}</td>
+                <td>{{ "%.4f"|format(row.ece) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <p class="subtitle" style="margin-bottom:0;">
+            Zero-shot OOD stress test (Fintech -&gt; ORCAS-I Gold): Accuracy={{ "%.4f"|format(summary.ood_fintech_to_orcas_stress_test.accuracy) }}, Macro-F1={{ "%.4f"|format(summary.ood_fintech_to_orcas_stress_test.macro_f1) }}
+          </p>
+        </div>
+
+        <div class="card table-wrap">
+          <h4 style="margin-top:0;">GSC Cannibalization — Unseen-Site 4-Fold CV</h4>
+          <table>
+            <thead><tr><th>Model</th><th>PR-AUC</th><th>P@20</th><th>F1</th><th>Precision</th></tr></thead>
+            <tbody>
+              {% for row in summary.cannibalization_site_group_cv %}
+              <tr>
+                <td>{{ row.model }}</td>
+                <td><strong>{{ "%.4f"|format(row.pr_auc) }}</strong></td>
+                <td>{{ "%.4f"|format(row.precision_at_20) }}</td>
+                <td>{{ "%.4f"|format(row.f1) }}</td>
+                <td>{{ "%.4f"|format(row.precision) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let lastIntentRows = [];
+    let lastCannibalRows = [];
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function intentBadge(intent) {
+      const cls = {
+        informational: 'pill-info',
+        commercial: 'pill-comm',
+        transactional: 'pill-trans',
+        navigational: 'pill-nav'
+      }[intent] || 'pill-info';
+      return `<span class="pill ${cls}">${intent}</span>`;
+    }
+
+    async function runIntent() {
+      const errEl = document.getElementById('intent-error');
+      errEl.textContent = '';
+      const queries = document.getElementById('intent-queries').value;
+      const threshold = parseFloat(document.getElementById('cluster-threshold').value || '0.28');
+      const res = await fetch('/api/intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ queries, cluster_threshold: threshold })
+      });
+      const data = await res.json();
+      if (!res.ok) { errEl.textContent = data.error || 'Request failed'; return; }
+
+      lastIntentRows = data.results;
+      const avgConf = data.results.reduce((s, r) => s + r.confidence, 0) / Math.max(1, data.results.length);
+      document.getElementById('intent-kpis').innerHTML = `
+        <div class="metric"><div class="metric-label">Queries Analyzed</div><div class="metric-val">${data.count}</div></div>
+        <div class="metric"><div class="metric-label">Topic Clusters</div><div class="metric-val">${data.distinct_clusters}</div></div>
+        <div class="metric"><div class="metric-label">Avg Confidence</div><div class="metric-val">${(avgConf * 100).toFixed(1)}%</div></div>
+        <div class="metric"><div class="metric-label">Model</div><div class="metric-val" style="font-size:1.05rem;">TFIDF+LogReg</div></div>
+      `;
+
+      const tbody = document.querySelector('#intent-table tbody');
+      tbody.innerHTML = data.results.map(r => {
+        const probs = Object.entries(r.probabilities).map(([k, v]) => `${k.slice(0, 4)}: ${(v * 100).toFixed(0)}%`).join(' · ');
+        return `<tr>
+          <td>${r.query}</td>
+          <td>${intentBadge(r.predicted_intent)}</td>
+          <td>${(r.confidence * 100).toFixed(1)}%</td>
+          <td>${r.topic_cluster}</td>
+          <td class="mono">${probs}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function runCannibalization() {
+      const errEl = document.getElementById('cannibal-error');
+      errEl.textContent = '';
+      const fileInput = document.getElementById('gsc-file');
+      const minImpr = document.getElementById('min-impr').value || '100';
+      let res;
+      if (fileInput.files && fileInput.files.length > 0) {
+        const fd = new FormData();
+        fd.append('file', fileInput.files[0]);
+        fd.append('min_impressions', minImpr);
+        res = await fetch('/api/cannibalization', { method: 'POST', body: fd });
+      } else {
+        const site_id = document.getElementById('gsc-site').value;
+        res = await fetch('/api/cannibalization', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ site_id, min_impressions: parseInt(minImpr, 10) })
+        });
+      }
+      const data = await res.json();
+      if (!res.ok) { errEl.textContent = data.error || 'Audit failed'; return; }
+
+      lastCannibalRows = data.results;
+      document.getElementById('cannibal-kpis').innerHTML = `
+        <div class="metric"><div class="metric-label">Source</div><div class="metric-val" style="font-size:1rem;">${data.source}</div></div>
+        <div class="metric"><div class="metric-label">Query Clusters</div><div class="metric-val">${data.clusters}</div></div>
+        <div class="metric"><div class="metric-label">Flagged Cannibalized</div><div class="metric-val">${data.flagged_cannibalized}</div></div>
+        <div class="metric"><div class="metric-label">Intent Mismatches</div><div class="metric-val">${data.intent_mismatches}</div></div>
+      `;
+
+      const tbody = document.querySelector('#cannibal-table tbody');
+      tbody.innerHTML = data.results.slice(0, 120).map(r => {
+        const riskCls = r.cannibalization_risk >= 0.5 ? 'pill-high' : 'pill-low';
+        const mismatch = r.top_url_intent_mismatch ? '<span class="pill pill-comm">Mismatch</span>' : 'Aligned';
+        const urls = r.runner_up_url ? `${r.top_url}<br/><span style="color:var(--muted)">vs ${r.runner_up_url}</span>` : r.top_url;
+        return `<tr>
+          <td>${r.site_id}</td>
+          <td>${r.query}</td>
+          <td>${intentBadge(r.predicted_intent)}</td>
+          <td>${r.n_urls}</td>
+          <td>${r.total_impressions}</td>
+          <td>${(r.top_url_impression_share * 100).toFixed(1)}%</td>
+          <td>${mismatch}</td>
+          <td><span class="pill ${riskCls}">${(r.cannibalization_risk * 100).toFixed(1)}%</span></td>
+          <td><strong>${r.priority_score}</strong></td>
+          <td>${r.recommended_action}</td>
+          <td class="mono">${urls}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function downloadTableCSV(kind) {
+      const rows = kind === 'intent' ? lastIntentRows : lastCannibalRows;
+      if (!rows || rows.length === 0) return;
+      const flatRows = rows.map(r => {
+        const copy = { ...r };
+        if (copy.probabilities) {
+          for (const [k, v] of Object.entries(copy.probabilities)) copy['p_' + k] = v;
+          delete copy.probabilities;
+        }
+        return copy;
+      });
+      const headers = Object.keys(flatRows[0]);
+      const escape = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = [headers.join(','), ...flatRows.map(r => headers.map(h => escape(r[h])).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = kind === 'intent' ? 'fryia_intent_clusters.csv' : 'fryia_cannibalization_audit.csv';
+      link.click();
+    }
+
+    // Auto-run initial views on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      runIntent();
+      runCannibalization();
+    });
+  </script>
+</body>
+</html>

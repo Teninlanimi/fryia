@@ -12,8 +12,9 @@ Standard SEO scripts fail in two predictable ways:
   Classifies queries into `informational`, `commercial`, `transactional`, and `navigational` using word + character n-grams (`char_wb`) and bounded structural features. Strictly avoids clicked-URL features so pre-publish keyword research stays leakage-free.
 - **Module 2 — GSC Keyword Cannibalization & Query-Page Matcher (`src/features/cannibalization_features.py`, `src/models/cannibalization_model.py`):**
   Aggregates Google Search Console `(query, page, clicks, impressions, ctr, position)` exports into query clusters with HHI, normalized entropy, rank spread, CTR-vs-expected ratio, query-slug similarity, regional path detection, and **predicted intent-vs-page-type mismatch**, ranking clusters by business impact (`risk * log1p(impressions)`).
-- **Interactive SEO App (`app.py`):**
-  Streamlit interface for bulk intent classification + semantic clustering, real GSC CSV cannibalization auditing, and live inspection of the honest evaluation benchmarks.
+- **Interactive Web App (`app.py` for Vercel / Flask) & Streamlit App (`streamlit_app.py`):**
+  - `app.py` exports a lightweight pure-Python Flask app (`requirements.txt` contains only `Flask`) backed by `artifacts/lightweight_models.json` with verified `1e-6` numerical parity to the `scikit-learn` pipelines.
+  - `streamlit_app.py` provides the full local Streamlit workspace for bulk intent classification, semantic clustering, real GSC CSV auditing, and evaluation tables.
 
 ## Honest Evaluation & Leakage Audits
 Full benchmark results are generated into [`reports/evaluation_report.md`](reports/evaluation_report.md):
@@ -23,18 +24,24 @@ Full benchmark results are generated into [`reports/evaluation_report.md`](repor
 
 ## Quickstart
 ```bash
-# 1. Download real human-annotated ORCAS-I gold benchmark (0.1 MB)
+# 1. Install full dev/training dependencies
+pip install -r requirements.txt -r requirements-dev.txt
+
+# 2. Download real human-annotated ORCAS-I gold benchmark (0.1 MB)
 python scripts/download_orcas_gold.py
 
-# 2. Build Stablecoin & Fintech Intent + GSC Cannibalization datasets
+# 3. Build Stablecoin & Fintech Intent + GSC Cannibalization datasets
 python scripts/build_fintech_datasets.py
 
-# 3. Train, run leakage audits, enforce CI evaluation gates & generate report
+# 4. Train, run leakage audits, export lightweight weights & enforce CI gates
 python scripts/run_pipeline.py
 
-# 4. Run tests
+# 5. Run tests (including sklearn <-> pure-Python parity & Flask/Streamlit app checks)
 pytest -q
 
-# 5. Launch the Streamlit app
-streamlit run app.py
+# 6. Launch Flask web app locally (same entrypoint deployed on Vercel)
+python app.py
+
+# Or launch the Streamlit app locally
+streamlit run streamlit_app.py
 ```

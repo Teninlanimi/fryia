@@ -45,6 +45,7 @@ from src.models.intent_classifier import (
     build_calibrated_svc_intent_pipeline,
     build_logreg_intent_pipeline,
 )
+from src.models.lightweight_inference import export_lightweight_models
 
 
 def _format_markdown_table(rows: list[dict[str, object]], cols: list[str]) -> str:
@@ -192,9 +193,10 @@ def run_pipeline() -> dict[str, object]:
         cluster_df["is_cannibalized"].astype(int),
     )
 
-    # Persist trained models & evaluation summary
+    # Persist trained models, lightweight Vercel weights & evaluation summary
     joblib.dump(best_intent_model, ARTIFACTS_DIR / "intent_model.joblib")
     joblib.dump(best_cannibal_model, ARTIFACTS_DIR / "cannibalization_model.joblib")
+    export_lightweight_models(best_intent_model, best_cannibal_model)
 
     summary: dict[str, object] = {
         "datasets": {
