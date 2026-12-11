@@ -293,6 +293,7 @@ def main() -> None:
         nigeria_dir = PROJECT_ROOT / "data" / "nigeria" / "benchmarks"
         metrics_path = nigeria_dir / "cngn_official_snapshot_2026-12-10.csv"
         fees_path = nigeria_dir / "nigeria_provider_fee_observations.csv"
+        breet_fees_path = nigeria_dir / "breet_fee_observations.csv"
         search_path = nigeria_dir / "cngn_search_audit_index_2026-12-07.csv"
         ai_path = nigeria_dir / "cngn_ai_visibility_index_2026-12-07.csv"
         scores_path = nigeria_dir / "nigeria_opportunity_scores_2026-12-07.csv"
@@ -315,8 +316,11 @@ def main() -> None:
             st.info("No cNGN issuer snapshot file found in data/nigeria/benchmarks.")
 
         if fees_path.exists():
-            st.markdown("**Published provider fee observations**")
+            st.markdown("**Published Quidax fee observations**")
             st.dataframe(pd.read_csv(fees_path), use_container_width=True, hide_index=True)
+        if breet_fees_path.exists():
+            st.markdown("**Published Breet fee observations**")
+            st.dataframe(pd.read_csv(breet_fees_path), use_container_width=True, hide_index=True)
 
         if search_path.exists():
             search_df = pd.read_csv(search_path)
