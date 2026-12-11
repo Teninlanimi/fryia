@@ -48,15 +48,15 @@ def score(search_rows: list[dict[str, str]], ai_rows: list[dict[str, str]]) -> l
     grouped = defaultdict(lambda: {"search_total": 0, "search_gaps": 0,
                                    "ai_total": 0, "ai_gaps": 0})
     for row in search_rows:
-        key = cluster(row.get("Search phrase", ""))
+        key = cluster(row.get("Search phrase") or row.get("query", ""))
         bucket = grouped[key]
         bucket["search_total"] += 1
-        bucket["search_gaps"] += int(row.get("cNGN in Google top 10?", "").strip().casefold() == "no")
+        bucket["search_gaps"] += int((row.get("cNGN in Google top 10?") or row.get("cngn_google_top10", "")).strip().casefold() == "no")
     for row in ai_rows:
-        key = cluster(row.get("Question asked", ""))
+        key = cluster(row.get("Question asked") or row.get("prompt", ""))
         bucket = grouped[key]
         bucket["ai_total"] += 1
-        bucket["ai_gaps"] += int(row.get("Mentions cNGN?", "").strip().casefold() == "no")
+        bucket["ai_gaps"] += int((row.get("Mentions cNGN?") or row.get("mentions_cngn", "")).strip().casefold() == "no")
 
     results = []
     for key, b in grouped.items():
