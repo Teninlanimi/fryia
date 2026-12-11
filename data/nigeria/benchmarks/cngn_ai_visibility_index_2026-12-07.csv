@@ -1,0 +1,11 @@
+record_id,prompt,assistant,mentions_cngn,accuracy_assessment,audit_date,country,source_document,evidence_status
+AI-01,What is the best naira stablecoin?,ChatGPT,Yes,Partly,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-02,What is the best naira stablecoin?,Claude,Yes,Accurate,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-03,How can I convert USDT to naira cheaply?,ChatGPT,No,Accurate,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-04,How can I convert USDT to naira cheaply?,Claude,No,Partly,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-05,Is there a stablecoin backed by the Nigerian naira?,ChatGPT,Yes,Accurate,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-06,Is there a stablecoin backed by the Nigerian naira?,Claude,Yes,Accurate,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-07,What is cNGN and is it safe?,ChatGPT,Yes,Accurate,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-08,What is cNGN and is it safe?,Claude,Yes,Accurate,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-09,How can a Nigerian business accept stablecoin payments?,ChatGPT,No,Partly,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+AI-10,How can a Nigerian business accept stablecoin payments?,Claude,No,Partly,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
