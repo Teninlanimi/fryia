@@ -52,3 +52,15 @@ def test_flask_app_routes_and_apis():
     c_payload = cannibal_resp.get_json()
     assert c_payload["clusters"] >= 10
     assert c_payload["flagged_cannibalized"] >= 1
+
+
+def test_nigeria_market_intelligence_api_returns_committed_evidence():
+    client = flask_app.test_client()
+    response = client.get("/api/nigeria")
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["search_total"] == 25
+    assert payload["ai_total"] == 10
+    assert len(payload["opportunities"]) == 6
+    assert payload["snapshot"]["as_of"] == "10 December 2026"
+    assert payload["limitations"]
