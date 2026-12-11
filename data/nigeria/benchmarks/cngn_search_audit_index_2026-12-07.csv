@@ -1,0 +1,26 @@
+record_id,query,intent,cngn_google_top10,reported_position,audit_date,country,source_document,evidence_status
+SEARCH-01,naira stablecoin,Learning,Yes,First,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-02,what is cNGN,Learning,Yes,First,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-03,stablecoin Nigeria,Learning,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-04,cNGN vs eNaira,Learning,Yes,Top 3,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-05,is stablecoin legal in Nigeria,Learning,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-06,SEC regulated stablecoin Nigeria,Learning,Yes,Top 5,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-07,how to buy cNGN,How to buy/use,Yes,Top 3,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-08,buy cNGN in Nigeria,How to buy/use,Yes,Top 3,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-09,convert USDT to naira,How to buy/use,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-10,USDT to naira rate today,How to buy/use,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-11,P2P USDT naira,How to buy/use,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-12,send money to Nigeria cheaply,How to buy/use,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-13,receive naira from abroad,How to buy/use,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-14,is cNGN safe,Trust/safety,Yes,Top 3,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-15,is cNGN backed by naira,Trust/safety,Yes,Top 3,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-16,cNGN reserves,Trust/safety,Yes,Top 3,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-17,cNGN attestation report,Trust/safety,Yes,Top 3,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-18,stablecoin scam Nigeria,Trust/safety,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-19,cNGN yield,Save/earn,Yes,Top 5,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-20,earn interest on naira crypto,Save/earn,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-21,stablecoin savings Nigeria,Save/earn,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-22,cNGN API,Business/developer,Yes,First,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-23,accept stablecoin payments Nigeria,Business/developer,No,Not in top 10,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-24,naira stablecoin for business,Business/developer,Yes,First,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
+SEARCH-25,cNGN on Base,Business/developer,Yes,First,2026-12-07,Nigeria,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,unverified_observation
