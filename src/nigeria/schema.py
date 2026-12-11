@@ -58,7 +58,7 @@ def validate_market_record(record: dict[str, Any]) -> list[str]:
 
 def validate_metric_record(record: dict[str, Any]) -> list[str]:
     errors = [f"Missing required field: {key}" for key in _missing(record, METRIC_REQUIRED)]
-    if record.get("asset_symbol") and record["asset_symbol"].upper() != "cNGN":
+    if record.get("asset_symbol") and record["asset_symbol"].casefold() != "cngn":
         errors.append("The initial baseline metrics file is reserved for cNGN; use the market dataset for other assets")
     errors.extend(_common_checks(record))
     return errors
