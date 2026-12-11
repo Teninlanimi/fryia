@@ -45,3 +45,38 @@ python app.py
 # Or launch the Streamlit app locally
 streamlit run streamlit_app.py
 ```
+
+## Nigeria Market Intelligence — Fryia NG
+
+Fryia now includes a Nigeria-first research layer with cNGN as the naira-referenced baseline. It extends the existing SEO/ML system rather than replacing it.
+
+### Research workflow
+
+1. **Evidence ingestion:** import the supplied cNGN discovery workbook into dated, provenance-labelled search and AI observation tables. The import preserves the source sheet columns and does not fabricate weekly funnel records.
+2. **Market evidence:** archive issuer-published cNGN snapshots, documented network support, provider-published fee schedules and primary regulatory references. Provider/issuer claims remain labelled as such.
+3. **Discovery intelligence:** inspect query-level Google visibility and AI-assistant mentions by user intent. Search visibility is not search volume.
+4. **Opportunity prioritisation:** generate a transparent heuristic ranking of discovery gaps. It is not a trained predictive model and does not estimate adoption, revenue or user demand.
+5. **Demo interface:** the Streamlit workspace includes a Nigeria Market Intelligence tab for the dated snapshots, fee observations, search/AI audit rows and opportunity scores.
+
+### Nigeria quickstart
+
+The workbook is a research input and is not bundled into the repository. Place the supplied workbook locally, then run:
+
+```bash
+python scripts/import_cngn_audit_workbook.py "path/to/cNGN Adoption Funnel – Weekend Audit (Completed).xlsx"
+python scripts/score_nigeria_opportunities.py
+streamlit run streamlit_app.py
+```
+
+The importer requires openpyxl, included in requirements-dev.txt.
+
+### Evidence and modelling guardrails
+
+- The 7 Dec 2026 workbook reports 14/25 Google top-10 results; the 6 and 7 Dec PDF snapshots report 13/25. Both source-specific figures are retained.
+- The workbook's 5 Dec cNGN metrics differ from the issuer website snapshot on 10 Dec. These are not averaged or silently reconciled.
+- Current provider fee observations are incomplete and not time-matched across routes. Fryia does not claim cNGN is cheaper than direct USDT-to-NGN off-ramps.
+- The CBN's non-security virtual asset regulations took effect on 5 Nov 2026. Payment, transfer, settlement, remittance and merchant-acceptance use is subject to activity-specific token approval and licensing/authorisation requirements. Do not infer a provider's current legal status from an older directory or programme reference.
+- No weekly funnel, search-volume, unique-user or retention data is available in the supplied evidence. Missing values remain missing.
+- Supervised adoption prediction is deferred until reliable outcome labels (such as opt-in wallet activations, successful transactions and retention) exist.
+
+See [the Nigeria market evidence report](reports/nigeria_market_evidence_2026-12-11.md), [opportunity scoring method](reports/nigeria_opportunity_scoring_method.md), and [benchmark provenance notes](data/nigeria/benchmarks/README.md).
