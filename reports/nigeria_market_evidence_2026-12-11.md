@@ -34,6 +34,8 @@ Quidax's published fee page states:
 
 A zero platform fee does not mean zero conversion cost. The quote embeds a rate; spread, slippage, network costs and withdrawal costs must be included. The page was last updated 15 June 2026, so recheck before live recommendations.
 
+Breet's published pages provide another set of fee observations: a ₦50 NGN bank withdrawal fee; USDT sell fees listed as 1.5% up to $999, 1% for $1,000–$4,999 and 0.5% from $5,000; and outbound USDT network fees of $4 on TRC20, $0.10 on ERC20/BSC and $0.30 on Solana. These are separate fee events and should not be added blindly to a sell quote: some are outbound wallet withdrawals, while the sell fee applies to conversion. Breet also says its in-app quote shows the amount received, and fees can change. Capture the exact route and fee screen before comparing.
+
 No cNGN-specific executable quotes or comparable, time-matched USDT/NGN and USDT/cNGN rates were captured in this research pass. The dataset therefore does not claim that cNGN is cheaper than direct USDT-to-NGN off-ramps.
 
 ## Regulatory framework
@@ -70,3 +72,4 @@ Compare net NGN received and total percentage cost for the same input amount, ne
 - cNGN merchant page: https://cngn.co/merchants
 - cNGN exchange directory: https://cngn.co/get-cngn
 - Quidax fee schedule: https://support.quidax.io/hc/en-us/articles/360016166012-What-fees-does-Quidax-charge
+- Breet fee/withdrawal pages: https://breet.io/tether and https://help.breet.io/hc/breet/articles/1793703516-what-are-the-fees-for-usdt-and-usdc-withdrawals-6d96ab1b
