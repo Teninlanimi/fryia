@@ -1,0 +1,3 @@
+discrepancy_id,metric,source_a,value_a,source_b,value_b,status,resolution_rule
+DISC-001,Google top-10 count,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx (2026-12-07),14/25 (56%),cNGN Adoption Funnel.pdf (2026-12-07) and cNGN Discovery Audit.pdf (2026-12-06),13/25 (52%),open,Preserve source-specific snapshots; reconcile only after checking query-level rows and exact SERP capture evidence.
+DISC-002,AI assistant visibility summary,Workbook (2026-12-07),6/10 (60%),PDF variants,PDF descriptions differ by version; one reports 3/5 per assistant,open,Use prompt-level workbook rows as workbook evidence; preserve PDF summaries independently.
