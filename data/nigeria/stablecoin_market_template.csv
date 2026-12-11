@@ -1,0 +1,1 @@
+observation_id,country,asset_symbol,asset_type,provider, use_case,network,market_pair,route_type,quote_currency,buy_rate,sell_rate,fee_amount,fee_currency,spread_pct,minimum_amount,maximum_amount,liquidity_note,availability_status,source_url,source_type,source_file,observed_at,published_at,verification_status,notes
