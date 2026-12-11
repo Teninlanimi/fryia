@@ -1,0 +1,7 @@
+metric,value,unit,observation_date,source_url,source_type,evidence_status,notes
+circulating_supply_approx,4000000000,NGN,2026-12-10,https://www.cngn.co/transparency,issuer_published,reported_by_issuer,Displayed as approximately ₦4B cNGN in circulation.
+reserve_total,3997059832.051,NGN,2026-12-10,https://www.cngn.co/transparency,issuer_published,reported_by_issuer,Issuer dashboard reserve total; not an independent audit opinion.
+holders,16507,count,2026-12-10,https://www.cngn.co/,issuer_published,reported_by_issuer,On-chain holders are not necessarily unique people or Nigerian residents.
+total_traded_volume,815900000000,NGN,2026-12-10,https://www.cngn.co/transparency,issuer_published,reported_by_issuer,Approximate total traded volume; measurement window and methodology not specified on page.
+volume_24h,11300000000,NGN,2026-12-10,https://www.cngn.co/transparency,issuer_published,reported_by_issuer,Approximate 24-hour trading volume.
+onchain_transaction_count,742519,count,2026-12-10,https://www.cngn.co/transparency,issuer_published,reported_by_issuer,Transaction count is not equivalent to users or payment transactions.
