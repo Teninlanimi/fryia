@@ -53,13 +53,13 @@ def main() -> None:
     workbook = load_workbook(args.workbook, data_only=False)
 
     search_count = export_sheet(
-        workbook, "Search audit", "cngn_search_audit_2026-12-07.csv",
+        workbook, "Search audit", "cngn_search_audit_full_2026-12-07.csv",
         "manual_search_snapshot", "SEARCH",
         "Transcribed from the workbook; rankings and notes are observations from "
         "that audit date, not current live results or search-volume measurements.",
     )
     ai_count = export_sheet(
-        workbook, "AI assistant check", "cngn_ai_visibility_audit_2026-12-07.csv",
+        workbook, "AI assistant check", "cngn_ai_visibility_audit_full_2026-12-07.csv",
         "manual_ai_assistant_snapshot", "AI",
         "Transcribed from the workbook; assistant outputs depend on prompt, "
         "model version and web access.",
