@@ -83,11 +83,12 @@ def main() -> None:
     intent_model, cannibal_model, summary = load_artifacts()
     classes = [str(c) for c in intent_model.classes_]
 
-    tab_intent, tab_cannibal, tab_eval = st.tabs(
+    tab_intent, tab_cannibal, tab_eval, tab_nigeria = st.tabs(
         [
             "1. Search Intent & Keyword Clustering",
             "2. GSC Cannibalization & Query-Page Audit",
             "3. Honest Evaluation & Leakage Audit",
+            "4. Nigeria Market Intelligence",
         ]
     )
 
@@ -283,6 +284,58 @@ def main() -> None:
                 use_container_width=True,
                 hide_index=True,
             )
+
+
+    # --- TAB 4: NIGERIA MARKET INTELLIGENCE ---
+    with tab_nigeria:
+        st.subheader("Nigeria Stablecoin & cNGN Market Intelligence")
+        st.caption("Source-labelled snapshots and discovery gaps. Issuer/provider statements are not independent verification; missing quotes are not treated as zero-cost.")
+        nigeria_dir = PROJECT_ROOT / "data" / "nigeria" / "benchmarks"
+        metrics_path = nigeria_dir / "cngn_official_snapshot_2026-12-10.csv"
+        fees_path = nigeria_dir / "nigeria_provider_fee_observations.csv"
+        search_path = nigeria_dir / "cngn_search_audit_index_2026-12-07.csv"
+        ai_path = nigeria_dir / "cngn_ai_visibility_index_2026-12-07.csv"
+        scores_path = nigeria_dir / "nigeria_opportunity_scores_2026-12-07.csv"
+
+        if metrics_path.exists():
+            metrics_df = pd.read_csv(metrics_path)
+            metric_map = {row["metric"]: row for _, row in metrics_df.iterrows()}
+            cols = st.columns(4)
+            for col, key, label, fmt in [
+                (cols[0], "circulating_supply_approx", "cNGN circulation (issuer)", "₦{:,.0f}"),
+                (cols[1], "reserve_total", "Reported reserves", "₦{:,.0f}"),
+                (cols[2], "holders", "On-chain holders", "{:,.0f}"),
+                (cols[3], "total_traded_volume", "Total traded volume", "₦{:,.0f}"),
+            ]:
+                if key in metric_map:
+                    col.metric(label, fmt.format(float(metric_map[key]["value"])))
+            st.caption("Snapshot: 10 Dec 2026. Source: cNGN transparency page. Holder count is not unique people.")
+            st.dataframe(metrics_df, use_container_width=True, hide_index=True)
+        else:
+            st.info("No cNGN issuer snapshot file found in data/nigeria/benchmarks.")
+
+        if fees_path.exists():
+            st.markdown("**Published provider fee observations**")
+            st.dataframe(pd.read_csv(fees_path), use_container_width=True, hide_index=True)
+
+        if search_path.exists():
+            search_df = pd.read_csv(search_path)
+            st.markdown("**cNGN Google discovery audit — 7 Dec 2026**")
+            st.caption("Manual search snapshot; not search volume or current live rankings.")
+            st.dataframe(search_df, use_container_width=True, hide_index=True)
+        else:
+            st.info("Import the supplied workbook with scripts/import_cngn_audit_workbook.py to load its exact query-level search and AI observations.")
+
+        if ai_path.exists():
+            st.markdown("**AI assistant visibility audit**")
+            st.dataframe(pd.read_csv(ai_path), use_container_width=True, hide_index=True)
+
+        if scores_path.exists():
+            st.markdown("**Opportunity prioritisation (heuristic, not a prediction)**")
+            st.dataframe(pd.read_csv(scores_path), use_container_width=True, hide_index=True)
+        else:
+            st.caption("Opportunity scores are generated after workbook import by scripts/score_nigeria_opportunities.py. They do not estimate demand or adoption.")
+
 
 
 if __name__ == "__main__":
