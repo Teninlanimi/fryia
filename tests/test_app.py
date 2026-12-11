@@ -15,7 +15,7 @@ def test_streamlit_app_renders_without_exceptions():
     at = AppTest.from_file(STREAMLIT_PATH, default_timeout=20)
     at.run()
     assert not at.exception
-    assert len(at.tabs) == 3
+    assert len(at.tabs) == 4
     assert len(at.dataframe) >= 2
 
 
@@ -29,6 +29,7 @@ def test_flask_app_routes_and_apis():
     home_resp = client.get("/")
     assert home_resp.status_code == 200
     assert b"Fryia" in home_resp.data
+    assert b"4. Nigeria Market Intelligence" in home_resp.data
 
     intent_resp = client.post(
         "/api/intent",
