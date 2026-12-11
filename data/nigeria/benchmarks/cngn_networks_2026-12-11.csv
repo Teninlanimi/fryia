@@ -1,0 +1,12 @@
+network_code,network_name,source_url,source_type,evidence_status,notes
+bsc,Binance Smart Chain,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+atc,Asset Chain,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+xbn,Bantu Chain,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+eth,Ethereum,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+matic,Polygon,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+trx,Tron,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+base,Base,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+arc,Arc,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+lisk,Lisk,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+sol,Solana,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs,
+mon,Monad,https://docs.cngn.co/integrations/networks-enum,issuer_documentation,published_in_docs
