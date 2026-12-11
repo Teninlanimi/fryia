@@ -1,0 +1,9 @@
+metric,value,unit,observation_date,source_document,evidence_status,notes
+google_top10_count,14,queries out of 25,2026-12-07,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,reported_in_source,Workbook executive summary; conflicts with PDF audits reporting 13/25.
+google_top10_rate,0.56,proportion,2026-12-07,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,reported_in_source,Calculated/reported as 56.0% in workbook executive summary.
+branded_queries_visible,11,queries out of 11,2026-12-07,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,reported_in_source,Reported headline finding.
+generic_queries_visible,2,queries out of 14,2026-12-07,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,reported_in_source,Reported headline finding.
+ai_mentions,6,prompts out of 10,2026-12-07,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,reported_in_source,Workbook executive summary; preserve alongside prompt-level records.
+cngn_supply,~4.5,NGN billion,2026-12-05,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,reported_in_source_unverified,Workbook subtitle labels this as live market metric from cngn.co as of Dec 5 2026; not independently checked.
+cngn_holders,16697,count,2026-12-05,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,reported_in_source_unverified,Workbook subtitle; holder count may refer to addresses rather than unique people.
+cngn_total_volume,~841.9,NGN billion,2026-12-05,cNGN Adoption Funnel – Weekend Audit (Completed).xlsx,reported_in_source_unverified,Workbook subtitle; volume definition and measurement window are not specified.
