@@ -1,0 +1,8 @@
+audit_date,source_document,metric,value,unit,evidence_status,notes
+2026-12-06,cNGN Discovery Audit PDF,branded_search_visibility,11/11,queries,reported_in_source,"PDF headline: cNGN found on all branded searches."
+2026-12-06,cNGN Discovery Audit PDF,generic_search_visibility,2/14,queries,reported_in_source,"PDF headline: cNGN found on two generic searches."
+2026-12-06,cNGN Discovery Audit PDF,google_top10,13/25,queries,reported_in_source,"52% as reported in this PDF snapshot."
+2026-12-07,cNGN Adoption Funnel PDF,branded_search_visibility,11/11,queries,reported_in_source,"PDF headline: cNGN found on all branded searches."
+2026-12-07,cNGN Adoption Funnel PDF,generic_search_visibility,2/14,queries,reported_in_source,"PDF headline: cNGN found on two generic searches."
+2026-12-07,cNGN Adoption Funnel PDF,google_top10,13/25,queries,reported_in_source,"52% as reported in this PDF snapshot."
+2026-12-07,cNGN Adoption Funnel PDF,ai_assistant_mentions,6/10,prompts,reported_in_source,"PDF says ChatGPT and Claude each mention cNGN in three of five prompts."
