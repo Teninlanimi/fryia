@@ -26,7 +26,7 @@ Fryia is an ML-powered SEO and customer-intelligence prototype designed around c
 
 - Flask app in `app.py` is the Vercel deployment entrypoint.
 - Streamlit app in `streamlit_app.py` is the local research/training workspace.
-- Existing SEO intent, clustering, GSC cannibalisation and leakage-audited evaluation components are preserved.
+- Existing SEO intent, clustering, GSC cannibalisation and leakage-audited evaluation components are preserved. The generic fintech-trained intent model is a reusable baseline applied to cNGN queries; the small cNGN audit is not enough to claim a cNGN-fine-tuned model.
 - `src/retention/` contains synthetic-data generation, cohort analytics and an offline churn-classification demonstration.
 - `data/nigeria/benchmarks/` contains the real, dated cNGN search/AI audit and issuer/provider evidence used in the prototype.
 
@@ -52,7 +52,7 @@ pytest -q
 python app.py
 ```
 
-Run the offline synthetic retention model demonstration:
+See [the synthetic retention method and limitations](reports/retention_demo_method.md).\n\nRun the offline synthetic retention model demonstration:
 
 ```bash
 python scripts/train_retention_demo.py
