@@ -242,7 +242,7 @@ def main() -> None:
 
     # --- TAB 3: Honest Evaluation & Leakage Audit ---
     with tab_eval:
-        st.subheader("Honest Evaluation, GroupKFold Splits & Leakage Audit")
+        st.subheader("Model Validation — External Benchmark Results")
         st.markdown(
             f"- **Selected Intent Model:** `{summary['best_intent_model']}`  \n"
             f"- **Selected Cannibalization Model:** `{summary['best_cannibalization_model']}`  \n"
@@ -253,14 +253,14 @@ def main() -> None:
 
         col_a, col_b = st.columns(2)
         with col_a:
-            st.markdown("**Fintech Intent — Honest Entity-Grouped CV**")
+            st.markdown("**External Fintech Intent — Entity-Grouped CV**")
             st.dataframe(
                 pd.DataFrame(summary["fintech_intent_group_cv"]),
                 use_container_width=True,
                 hide_index=True,
             )
         with col_b:
-            st.markdown("**Fintech Intent — Inflated Random CV (Leakage Demo)**")
+            st.markdown("**External Benchmark — Random CV Leakage Demonstration**")
             st.dataframe(
                 pd.DataFrame(summary["fintech_intent_random_cv"]),
                 use_container_width=True,
@@ -281,7 +281,7 @@ def main() -> None:
                 f"Accuracy={ood['accuracy']:.3f}, Macro-F1={ood['macro_f1']:.3f}"
             )
         with col_d:
-            st.markdown("**GSC Cannibalization — Unseen-Site 4-Fold CV**")
+            st.markdown("**External GSC Benchmark — Unseen-Site 4-Fold CV**")
             st.dataframe(
                 pd.DataFrame(summary["cannibalization_site_group_cv"]),
                 use_container_width=True,
@@ -291,12 +291,10 @@ def main() -> None:
 
     # --- TAB 4: NIGERIA MARKET INTELLIGENCE ---
     with tab_nigeria:
-        st.subheader("cNGN Search & AI Discovery Evidence")
+        st.subheader("cNGN SEO Search & AI Discovery Evidence")
         st.caption("Source-labelled snapshots and discovery gaps. Issuer/provider statements are not independent verification; missing quotes are not treated as zero-cost.")
         nigeria_dir = PROJECT_ROOT / "data" / "nigeria" / "benchmarks"
         metrics_path = nigeria_dir / "cngn_official_snapshot_2026-12-10.csv"
-        fees_path = nigeria_dir / "nigeria_provider_fee_observations.csv"
-        breet_fees_path = nigeria_dir / "breet_fee_observations.csv"
         search_path = nigeria_dir / "cngn_search_audit_index_2026-12-07.csv"
         ai_path = nigeria_dir / "cngn_ai_visibility_index_2026-12-07.csv"
         scores_path = nigeria_dir / "nigeria_opportunity_scores_2026-12-07.csv"
@@ -317,13 +315,6 @@ def main() -> None:
             st.dataframe(metrics_df, use_container_width=True, hide_index=True)
         else:
             st.info("No cNGN issuer snapshot file found in data/nigeria/benchmarks.")
-
-        if fees_path.exists():
-            st.markdown("**Published Quidax fee observations**")
-            st.dataframe(pd.read_csv(fees_path), use_container_width=True, hide_index=True)
-        if breet_fees_path.exists():
-            st.markdown("**Published Breet fee observations**")
-            st.dataframe(pd.read_csv(breet_fees_path), use_container_width=True, hide_index=True)
 
         if search_path.exists():
             search_df = pd.read_csv(search_path)
