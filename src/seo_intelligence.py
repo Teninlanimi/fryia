@@ -229,14 +229,19 @@ def score_opportunity(query: str, predicted_intent: str,
         "cngn_relevance_score": relevance_score,
         "relevance_reason": relevance_reason,
         "opportunity_score": round(score, 1),
-        "score_status": "provisional_query_only",
+        "score_status": ("provisional_with_user_supplied_visibility_gap"
+                         if visibility_gap_score is not None else "provisional_query_only"),
         "score_components": components,
         "score_weights": WEIGHTS,
         "missing_components": [k for k, value in components.items() if value is None],
         "content_opportunity": content_angle,
         "recommended_action": recommendation,
         "funnel_stage": funnel_stage,
-        "evidence_quality_note": "Query text only: no search volume, live rank, GSC gap, conversion or revenue evidence was supplied.",
+        "evidence_quality_note": (
+            "Query text plus a user-supplied visibility-gap score; its source is not independently verified."
+            if visibility_gap_score is not None else
+            "Query text only: no search volume, live rank, GSC gap, conversion or revenue evidence was supplied."
+        ),
     }
 
 
