@@ -135,14 +135,14 @@ def cluster_queries(queries: list[str], threshold: float = 0.28) -> tuple[list[i
             _cosine(vectors[members[i]], vectors[members[j]])
             for i in range(len(members)) for j in range(i + 1, len(members))
         ]
-        coherence = (sum(pair_scores) / len(pair_scores)) if pair_scores else 1.0
+        coherence = round(sum(pair_scores) / len(pair_scores), 3) if pair_scores else None
         summaries.append({
             "topic_cluster": f"Cluster {cluster_id + 1}",
             "topic": topic_label,
             "topic_key": topic_key,
             "query_count": len(members),
             "queries": [queries[m] for m in members],
-            "average_pairwise_similarity": round(coherence, 3),
+            "average_pairwise_similarity": coherence,
             "singleton": len(members) == 1,
         })
     return labels, summaries
