@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fryia — Stablecoin &amp; Fintech SEO Intelligence</title>
+  <title>Fryia — cNGN SEO &amp; Customer Intelligence</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -88,17 +88,19 @@
   <div class="container">
     <header>
       <div>
-        <h1>Fryia — Stablecoin &amp; Fintech SEO Intelligence</h1>
-        <div class="subtitle">Calibrated Search Intent Classification, Topic Clustering &amp; GSC Keyword Cannibalization Auditing</div>
+        <h1>Fryia — cNGN SEO &amp; Customer Intelligence</h1>
+        <div class="subtitle">ML-powered discovery, conversion and retention intelligence for cNGN</div>
       </div>
-      <span class="badge">GroupKFold Audited · Pure-Python Serverless</span>
+      <span class="badge">cNGN-focused prototype · ML-powered SEO</span>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('intent', this)">1. Search Intent &amp; Clustering</button>
-      <button class="tab-btn" onclick="switchTab('cannibal', this)">2. GSC Cannibalization Audit</button>
-      <button class="tab-btn" onclick="switchTab('eval', this)">3. Honest Evaluation &amp; Leakage Audit</button>
-      <button class="tab-btn" onclick="switchTab('nigeria', this)">4. Nigeria Market Intelligence</button>
+      <button class="tab-btn active" onclick="switchTab('intent', this)">1. SEO Intent &amp; Opportunities</button>
+      <button class="tab-btn" onclick="switchTab('cannibal', this)">2. Content &amp; GSC Audit</button>
+      <button class="tab-btn" onclick="switchTab('eval', this)">3. Model Validation</button>
+      <button class="tab-btn" onclick="switchTab('nigeria', this)">4. cNGN Search Evidence</button>
+      <button class="tab-btn" onclick="switchTab('conversion', this)">5. Conversion Measurement</button>
+      <button class="tab-btn" onclick="switchTab('retention', this)">6. Retention Demo</button>
     </div>
 
     <!-- TAB 1 -->
@@ -106,7 +108,7 @@
       <div class="card">
         <div class="grid-2">
           <div>
-            <label for="intent-queries">Stablecoin &amp; Fintech Search Queries (one per line)</label>
+            <label for="intent-queries">cNGN Search Queries (one per line)</label>
             <textarea id="intent-queries">{{ sample_queries }}</textarea>
           </div>
           <div>
@@ -146,9 +148,9 @@
       <div class="card">
         <div class="grid-2">
           <div>
-            <label for="gsc-site">Sample Fintech Site Benchmark (12 Domains)</label>
+            <label for="gsc-site">External Fintech GSC Benchmark (model validation only)</label>
             <select id="gsc-site">
-              <option value="ALL">All Fintech Sites (12 Domains)</option>
+              <option value="ALL">All External Benchmark Sites</option>
               {% for s in sites %}
               <option value="{{ s }}">{{ s }}</option>
               {% endfor %}
@@ -278,7 +280,50 @@
         </div>
       </div>
     </section>
-  <section id="tab-nigeria" class="tab-panel"><div class="card"><h3>Nigeria Market Intelligence - Fryia NG</h3><p>Evidence-led research on cNGN discovery, Nigerian stablecoin use cases, provider fees and market infrastructure.</p><p>Manual search and AI audits: 7 December 2026. Issuer snapshot: 10 December 2026. Historical research, not live market data.</p></div><div class="grid-4"><div class="metric"><div class="metric-label">cNGN circulation</div><div class="metric-val">{{ nigeria.snapshot.circulation }}</div></div><div class="metric"><div class="metric-label">Holders</div><div class="metric-val">{{ nigeria.snapshot.holders }}</div></div><div class="metric"><div class="metric-label">Total traded volume</div><div class="metric-val">{{ nigeria.snapshot.total_traded_volume }}</div></div><div class="metric"><div class="metric-label">24-hour volume</div><div class="metric-val">{{ nigeria.snapshot.volume_24h }}</div></div></div><div class="card"><h3>Search visibility audit</h3><p>{{ nigeria.search_total }} manually checked queries: {{ nigeria.search_presence }} show cNGN in Google top 10; {{ nigeria.search_gaps }} do not. One-day rank observations, not search volumes.</p><table><thead><tr><th>Query</th><th>Intent</th><th>Top 10?</th><th>Position</th></tr></thead><tbody>{% for row in nigeria.search_rows %}<tr><td>{{ row.query }}</td><td>{{ row.intent }}</td><td>{{ row.cngn_google_top10 }}</td><td>{{ row.reported_position }}</td></tr>{% endfor %}</tbody></table></div><div class="card"><h3>AI assistant visibility</h3><p>{{ nigeria.ai_mentions }} of {{ nigeria.ai_total }} manually checked responses mention cNGN.</p><table><thead><tr><th>Prompt</th><th>Assistant</th><th>Mentions cNGN?</th><th>Accuracy</th></tr></thead><tbody>{% for row in nigeria.ai_rows %}<tr><td>{{ row.prompt }}</td><td>{{ row.assistant }}</td><td>{{ row.mentions_cngn }}</td><td>{{ row.accuracy_assessment }}</td></tr>{% endfor %}</tbody></table></div><div class="card"><h3>Opportunity signals</h3><p>Heuristic gap scores from small manual samples, not market size, revenue or adoption forecasts.</p><table><thead><tr><th>Cluster</th><th>Search samples</th><th>Search gap</th><th>AI samples</th><th>AI gap</th><th>Score</th></tr></thead><tbody>{% for row in nigeria.opportunities %}<tr><td>{{ row.cluster }}</td><td>{{ row.search_queries }}</td><td>{{ row.search_gap_rate }}</td><td>{{ row.ai_responses }}</td><td>{{ row.ai_gap_rate if row.ai_gap_rate else "n/a" }}</td><td>{{ row.opportunity_score }}</td></tr>{% endfor %}</tbody></table></div><div class="card"><h3>Provider fee observations</h3><p>Different fee events, not an all-in route comparison. Confirm current quotes and spreads before comparing.</p><table><thead><tr><th>Provider</th><th>Fee type</th><th>Amount</th><th>Condition</th></tr></thead><tbody>{% for row in nigeria.fees %}<tr><td>{{ row.provider }}</td><td>{{ row.fee_type }}</td><td>{{ row.value }} {{ row.currency }}</td><td>{{ row.network_or_condition }}</td></tr>{% endfor %}</tbody></table></div><div class="card"><h3>Research limitations</h3><ul>{% for item in nigeria.limitations %}<li>{{ item }}</li>{% endfor %}</ul></div></section>
+  <section id="tab-nigeria" class="tab-panel">
+      <div class="card"><h3>cNGN Search &amp; AI Discovery Audit</h3><p>Real, manually recorded cNGN-specific observations. This is a dated research snapshot, not live ranking data, search volume or customer adoption.</p></div>
+      <div class="grid-4">
+        <div class="metric"><div class="metric-label">cNGN circulation</div><div class="metric-val">{{ nigeria.snapshot.circulation }}</div></div>
+        <div class="metric"><div class="metric-label">Issuer-reported holders</div><div class="metric-val">{{ nigeria.snapshot.holders }}</div></div>
+        <div class="metric"><div class="metric-label">Search queries audited</div><div class="metric-val">{{ nigeria.search_total }}</div></div>
+        <div class="metric"><div class="metric-label">AI responses audited</div><div class="metric-val">{{ nigeria.ai_total }}</div></div>
+      </div>
+      <div class="card"><h3>Google visibility gaps</h3><p>{{ nigeria.search_presence }} of {{ nigeria.search_total }} sampled queries showed cNGN in the top ten; {{ nigeria.search_gaps }} did not. Snapshot: 7 December 2026.</p>
+        <div class="table-wrap"><table><thead><tr><th>Query</th><th>Intent</th><th>Top 10?</th><th>Observed position</th></tr></thead><tbody>{% for row in nigeria.search_rows %}<tr><td>{{ row.query }}</td><td>{{ row.intent }}</td><td>{{ row.cngn_google_top10 }}</td><td>{{ row.reported_position }}</td></tr>{% endfor %}</tbody></table></div>
+      </div>
+      <div class="card"><h3>AI-answer visibility</h3><p>{{ nigeria.ai_mentions }} of {{ nigeria.ai_total }} sampled assistant responses mentioned cNGN.</p>
+        <div class="table-wrap"><table><thead><tr><th>Prompt</th><th>Assistant</th><th>Mentions cNGN?</th><th>Assessment</th></tr></thead><tbody>{% for row in nigeria.ai_rows %}<tr><td>{{ row.prompt }}</td><td>{{ row.assistant }}</td><td>{{ row.mentions_cngn }}</td><td>{{ row.accuracy_assessment }}</td></tr>{% endfor %}</tbody></table></div>
+      </div>
+      <div class="card"><h3>Content opportunity signals</h3><p>Transparent heuristic scores from a small manual sample. These rank observed discovery gaps; they are not search-volume, revenue or adoption forecasts.</p>
+        <div class="table-wrap"><table><thead><tr><th>Topic cluster</th><th>Search samples</th><th>Search gap rate</th><th>AI samples</th><th>AI gap rate</th><th>Priority score</th></tr></thead><tbody>{% for row in nigeria.opportunities %}<tr><td>{{ row.cluster }}</td><td>{{ row.search_queries }}</td><td>{{ row.search_gap_rate }}</td><td>{{ row.ai_responses }}</td><td>{{ row.ai_gap_rate if row.ai_gap_rate else "n/a" }}</td><td>{{ row.opportunity_score }}</td></tr>{% endfor %}</tbody></table></div>
+      </div>
+      <div class="card"><h3>Evidence limitations</h3><ul>{% for item in nigeria.limitations %}<li>{{ item }}</li>{% endfor %}</ul><p class="subtitle">Issuer metrics are issuer-published. Holder count is not a verified unique-customer count. Fee observations are not presented as a live cheapest-route comparison.</p></div>
+    </section>
+    <section id="tab-conversion" class="tab-panel">
+      <div class="card"><h3>Conversion Measurement Framework</h3><span class="badge">Instrumentation blueprint — no live cNGN analytics connected</span><p class="subtitle">This module defines how organic discovery could be connected to meaningful product actions once cNGN grants access to authorised, privacy-safe analytics.</p></div>
+      <div class="grid-4">
+        <div class="metric"><div class="metric-label">Search landing</div><div class="metric-val">01</div><p class="subtitle">Organic entry to a cNGN page</p></div>
+        <div class="metric"><div class="metric-label">Education</div><div class="metric-val">02</div><p class="subtitle">Product, FAQ or integration content engaged</p></div>
+        <div class="metric"><div class="metric-label">Intent action</div><div class="metric-val">03</div><p class="subtitle">Wallet, documentation or merchant CTA</p></div>
+        <div class="metric"><div class="metric-label">Activation</div><div class="metric-val">04</div><p class="subtitle">Eligible, measurable product activation</p></div>
+      </div>
+      <div class="card"><h3>Proposed event taxonomy</h3><div class="table-wrap"><table><thead><tr><th>Event</th><th>Purpose</th><th>Example metric</th></tr></thead><tbody>
+        <tr><td class="mono">organic_landing_view</td><td>Measure search-driven entry pages</td><td>Organic sessions by landing page and query group</td></tr>
+        <tr><td class="mono">cngn_guide_engaged</td><td>Understand educational-content engagement</td><td>Engaged sessions and completion rate</td></tr>
+        <tr><td class="mono">wallet_cta_click</td><td>Measure product-intent actions</td><td>CTA rate by page and acquisition cohort</td></tr>
+        <tr><td class="mono">onboarding_started</td><td>Measure onboarding initiation</td><td>Start rate and step abandonment</td></tr>
+        <tr><td class="mono">activation_completed</td><td>Measure a defined first-value event</td><td>Landing-to-activation conversion</td></tr>
+      </tbody></table></div><p class="subtitle">These are proposed event names, not events currently collected. Use approved aggregation and access controls.</p></div>
+    </section>
+    <section id="tab-retention" class="tab-panel">
+      <div class="card"><h3>Customer Retention Intelligence</h3><span class="badge" style="background:rgba(245,158,11,.15);color:#fbbf24;border-color:rgba(245,158,11,.35)">Synthetic demonstration data</span><p class="subtitle">No cNGN customer-level activity records were supplied. This reproducible fictional dataset demonstrates the retention workflow only; none of these metrics describe actual cNGN users.</p></div>
+      <div class="grid-4" id="retention-kpis"><div class="metric"><div class="metric-label">Demo users</div><div class="metric-val">Loading…</div></div></div>
+      <div class="grid-2">
+        <div class="card"><h3>Monthly cohort retention</h3><div class="table-wrap"><table id="cohort-table"><thead><tr><th>Signup cohort</th><th>Users</th><th>Retained</th><th>30-day activity</th></tr></thead><tbody></tbody></table></div></div>
+        <div class="card"><h3>Illustrative inactivity-risk segments</h3><div class="table-wrap"><table id="risk-table"><thead><tr><th>Risk band</th><th>Demo users</th></tr></thead><tbody></tbody></table></div><p class="subtitle">Risk bands use transparent heuristic signals in this deployed demo. They are not predictions from a production-trained churn model.</p></div>
+      </div>
+      <div class="card"><h3>What this demonstrates</h3><ul><li>Monthly cohort and repeat-activity measurement.</li><li>Behavioural feature design: recency, frequency, active days and failed-transaction ratio.</li><li>A separate offline Logistic Regression training workflow using synthetic labels.</li><li>A path to retrain and validate with authorised, anonymised cNGN events.</li></ul><p class="subtitle" id="retention-disclaimer">Loading demo-data notice…</p></div>
+    </section>
   </div>
 
   <script>
@@ -388,6 +433,31 @@
       }).join('');
     }
 
+    async function loadRetentionDemo() {
+      const kpis = document.getElementById('retention-kpis');
+      try {
+        const response = await fetch('/api/retention-demo');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Unable to load demo data');
+        kpis.innerHTML = [
+          ['Synthetic users', data.user_count],
+          ['Returning in demo window', data.returning_users],
+          ['Demo 30-day activity', (data.retention_rate * 100).toFixed(1) + '%'],
+          ['Demo users in medium/high risk bands', data.at_risk_users]
+        ].map(([label, value]) => '<div class="metric"><div class="metric-label">' + label + '</div><div class="metric-val">' + value + '</div></div>').join('');
+        document.querySelector('#cohort-table tbody').innerHTML = data.cohorts.map(r =>
+          '<tr><td>' + r.cohort_month + '</td><td>' + r.users + '</td><td>' + r.retained_users + '</td><td>' + (r.retention_rate * 100).toFixed(1) + '%</td></tr>'
+        ).join('');
+        document.querySelector('#risk-table tbody').innerHTML = data.risk_segments.map(r =>
+          '<tr><td>' + r.segment + '</td><td>' + r.users + '</td></tr>'
+        ).join('');
+        document.getElementById('retention-disclaimer').textContent = data.disclaimer + ' ' + data.risk_method;
+      } catch (error) {
+        kpis.innerHTML = '<div class="metric">Retention demo unavailable</div>';
+        document.getElementById('retention-disclaimer').textContent = error.message;
+      }
+    }
+
     function downloadTableCSV(kind) {
       const rows = kind === 'intent' ? lastIntentRows : lastCannibalRows;
       if (!rows || rows.length === 0) return;
@@ -413,6 +483,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       runIntent();
       runCannibalization();
+      loadRetentionDemo();
     });
   </script>
 </body>
