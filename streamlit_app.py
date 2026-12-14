@@ -10,9 +10,6 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-from sklearn.cluster import AgglomerativeClustering
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_distances
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -27,6 +24,7 @@ from src.features.cannibalization_features import (
 from src.models.cannibalization_model import recommend_seo_action
 from src.retention.analytics import build_retention_summary
 from src.retention.synthetic_data import generate_synthetic_users
+from src.seo_intelligence import analyse_queries
 
 st.set_page_config(
     page_title="Fryia — cNGN SEO & Customer Intelligence",
@@ -54,22 +52,6 @@ def load_artifacts():
     cannibal_model = joblib.load(ARTIFACTS_DIR / "cannibalization_model.joblib")
     summary = json.loads((ARTIFACTS_DIR / "evaluation_summary.json").read_text(encoding="utf-8"))
     return intent_model, cannibal_model, summary
-
-
-def cluster_queries_by_similarity(queries: list[str], distance_threshold: float = 0.72) -> list[int]:
-    """Group semantically/lexically related queries into content clusters."""
-    if len(queries) <= 1:
-        return [0] * len(queries)
-    vec = TfidfVectorizer(ngram_range=(1, 2), analyzer="word", lowercase=True)
-    mat = vec.fit_transform(queries)
-    dist = cosine_distances(mat)
-    clustering = AgglomerativeClustering(
-        n_clusters=None,
-        metric="precomputed",
-        linkage="average",
-        distance_threshold=distance_threshold,
-    )
-    return clustering.fit_predict(dist).tolist()
 
 
 def main() -> None:
@@ -108,17 +90,18 @@ def main() -> None:
             )
         with col_right:
             uploaded_kw = st.file_uploader(
-                "Or upload a CSV with a `query` column", type=["csv"], key="kw_upload"
+                "Or upload a CSV with `query` and optional `visibility_gap_score` columns", type=["csv"], key="kw_upload"
             )
             dist_thresh = st.slider(
-                "Clustering distance threshold (lower = tighter clusters)",
-                min_value=0.40,
-                max_value=0.90,
-                value=0.72,
+                "Semantic similarity threshold (lower = looser clusters)",
+                min_value=0.10,
+                max_value=0.80,
+                value=0.28,
                 step=0.02,
             )
 
         queries: list[str] = []
+        visibility_gap_by_query: dict[str, float] = {}
         if uploaded_kw is not None:
             kw_df = pd.read_csv(uploaded_kw)
             col_name = next((c for c in kw_df.columns if c.strip().lower() in {"query", "keyword"}), None)
@@ -126,39 +109,74 @@ def main() -> None:
                 st.warning("Uploaded CSV must contain a `query` or `keyword` column.")
             else:
                 queries = kw_df[col_name].dropna().astype(str).str.strip().tolist()
+                gap_col = next((col for col in kw_df.columns if col.strip().lower() == "visibility_gap_score"), None)
+                if gap_col is not None:
+                    numeric_gaps = pd.to_numeric(kw_df[gap_col], errors="coerce")
+                    invalid = numeric_gaps.dropna().loc[lambda values: (values < 0) | (values > 100)]
+                    if not invalid.empty:
+                        st.warning("Visibility-gap scores must be between 0 and 100; invalid values were ignored.")
+                    visibility_gap_by_query = {
+                        str(kw_df.iloc[idx][col_name]).strip(): float(value)
+                        for idx, value in numeric_gaps.items()
+                        if pd.notna(value) and 0 <= float(value) <= 100
+                    }
         else:
             queries = [line.strip() for line in raw_text.splitlines() if line.strip()]
 
         if queries:
-            preds = intent_model.predict(queries)
             proba = intent_model.predict_proba(queries)
-            clusters = cluster_queries_by_similarity(queries, distance_threshold=dist_thresh)
-
-            out_rows = []
-            for idx, q in enumerate(queries):
-                row_p = proba[idx]
-                top_conf = float(np.max(row_p))
-                row_dict = {
-                    "query": q,
+            preds = intent_model.predict(queries)
+            prediction_rows = []
+            for idx, query in enumerate(queries):
+                row_probs = [float(value) for value in proba[idx]]
+                best_idx = int(np.argmax(row_probs))
+                prediction_rows.append({
+                    "query": query,
                     "predicted_intent": str(preds[idx]),
-                    "confidence": round(top_conf, 3),
-                    "topic_cluster": f"Cluster {clusters[idx] + 1}",
-                }
-                for c_idx, cls_name in enumerate(classes):
-                    row_dict[f"p_{cls_name}"] = round(float(row_p[c_idx]), 3)
-                out_rows.append(row_dict)
+                    "confidence": round(row_probs[best_idx], 4),
+                    "probabilities": {
+                        str(class_name): round(row_probs[class_idx], 4)
+                        for class_idx, class_name in enumerate(classes)
+                    },
+                })
 
-            result_df = pd.DataFrame(out_rows)
+            analysis = analyse_queries(
+                queries, prediction_rows, threshold=dist_thresh,
+                visibility_gap_by_query=visibility_gap_by_query,
+            )
+            result_df = pd.DataFrame(analysis["results"])
             m1, m2, m3 = st.columns(3)
-            m1.metric("Queries Analyzed", len(result_df))
-            m2.metric("Distinct Topic Clusters", result_df["topic_cluster"].nunique())
-            m3.metric("Avg Confidence", f"{result_df['confidence'].mean():.1%}")
+            m1.metric("Queries Analysed", len(result_df))
+            m2.metric("Semantic Topic Clusters", analysis["distinct_clusters"])
+            m3.metric("Average Predicted Confidence", f"{analysis['average_predicted_confidence']:.1%}")
+            st.caption(analysis["confidence_explanation"])
+            st.caption("Confidence is not accuracy. See the Model Validation tab for held-out external benchmark metrics; those metrics do not validate this uploaded query batch.")
 
-            st.dataframe(result_df, use_container_width=True, hide_index=True)
+            st.markdown("**Semantic topic groups**")
+            cluster_df = pd.DataFrame([
+                {
+                    "Topic cluster": group["topic_cluster"],
+                    "Topic": group["topic"],
+                    "Queries": " · ".join(group["queries"]),
+                    "Query count": group["query_count"],
+                    "Average pairwise similarity": group["average_pairwise_similarity"],
+                    "Singleton": group["singleton"],
+                }
+                for group in analysis["cluster_summaries"]
+            ])
+            st.dataframe(cluster_df, use_container_width=True, hide_index=True)
+
+            display_cols = [
+                "query", "predicted_intent", "confidence", "topic_cluster", "topic",
+                "cngn_relevance", "market", "entity", "opportunity_score",
+                "score_status", "funnel_stage", "content_opportunity", "recommended_action",
+            ]
+            st.dataframe(result_df[display_cols], use_container_width=True, hide_index=True)
+            st.caption("Opportunity scores are provisional heuristics. Add an optional visibility_gap_score column (0–100) to the uploaded query CSV to include a user-supplied gap estimate; otherwise that component remains unavailable. No search volume, ranking, conversion or revenue is inferred.")
             st.download_button(
-                "Download Intent & Cluster CSV",
-                data=result_df.to_csv(index=False).encode("utf-8"),
-                file_name="fintech_intent_clusters.csv",
+                "Download Intent, Clusters & Opportunities CSV",
+                data=result_df.drop(columns=["probabilities"], errors="ignore").to_csv(index=False).encode("utf-8"),
+                file_name="fryia_intent_clusters_opportunities.csv",
                 mime="text/csv",
             )
 
