@@ -37,6 +37,12 @@ def test_unrelated_queries_remain_singletons_when_no_topic_or_lexical_match():
     assert len(set(labels)) == 3
     assert all(item["singleton"] for item in summaries)
 
+    _, generic_summaries = cluster_queries(
+        ["fintech industry outlook", "digital banking market size"],
+        threshold=0.28,
+    )
+    assert len(generic_summaries) == 2
+
 
 def test_opportunity_score_does_not_invent_missing_visibility_evidence():
     result = score_opportunity("usdc vs pyusd enterprise settlement fees", "commercial")
