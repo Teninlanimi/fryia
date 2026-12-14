@@ -4,16 +4,17 @@ from collections import defaultdict
 
 def build_retention_summary(rows: list[dict[str, object]]) -> dict[str, object]:
     if not rows:
-        return {"user_count": 0, "returning_users": 0, "retention_rate": 0.0,
-                "at_risk_users": 0, "cohorts": [], "risk_segments": []}
-    returning = sum(int(r["retained_30d"]) for r in rows)
+        return {"user_count": 0, "eligible_users": 0, "returning_users": 0,
+                "retention_rate": 0.0, "at_risk_users": 0, "cohorts": [], "risk_segments": []}
+    eligible = [r for r in rows if int(r["cohort_mature"]) == 1]
+    returning = sum(int(r["retained_30d"]) for r in eligible)
     cohorts = defaultdict(list)
-    for row in rows:
+    for row in eligible:
         cohorts[str(row["cohort_month"])].append(row)
     cohort_rows = []
     for month, members in sorted(cohorts.items()):
         retained = sum(int(r["retained_30d"]) for r in members)
-        cohort_rows.append({"cohort_month": month, "users": len(members),
+        cohort_rows.append({"cohort_month": month, "eligible_users": len(members),
                             "retained_users": retained,
                             "retention_rate": round(retained / len(members), 4)})
     segments = {"high": 0, "medium": 0, "low": 0}
@@ -21,8 +22,9 @@ def build_retention_summary(rows: list[dict[str, object]]) -> dict[str, object]:
         risk = demo_churn_risk_score(row)
         band = "high" if risk >= 0.7 else "medium" if risk >= 0.4 else "low"
         segments[band] += 1
-    return {"user_count": len(rows), "returning_users": returning,
-            "retention_rate": round(returning / len(rows), 4),
+    return {"user_count": len(rows), "eligible_users": len(eligible),
+            "returning_users": returning,
+            "retention_rate": round(returning / len(eligible), 4) if eligible else 0.0,
             "at_risk_users": segments["high"] + segments["medium"],
             "cohorts": cohort_rows,
             "risk_segments": [{"segment": k, "users": v} for k, v in segments.items()]}
