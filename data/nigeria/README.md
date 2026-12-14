@@ -1,33 +1,25 @@
-# Nigeria Market Intelligence Data
+# cNGN Evidence and Demo Data
 
-This directory contains Nigeria-specific research inputs for Fryia. It is additive: existing fintech datasets and model artifacts remain unchanged.
+This directory contains cNGN-specific evidence used by Fryia's SEO and customer-intelligence prototype.
 
-## Data layers
+## Evidence layers
 
-- `raw/`: immutable source exports and downloaded documents.
-- `processed/`: normalized records ready for analysis.
-- `benchmarks/`: manually reviewed evaluation sets and dated audit snapshots.
+- benchmarks/: dated cNGN search visibility, AI-answer observations, issuer snapshots and source-labelled fee evidence.
+- Templates: schemas for collecting future cNGN search, content and market observations.
 
 ## Evidence rules
 
-1. Preserve the original source URL and the date/time observed for every externally collected fact.
-2. Record publication date separately from observation date.
-3. Never treat a search result, model answer, social post, or market estimate as an official fact without checking its origin.
-4. Use `verification_status` values: `unreviewed`, `verified`, `disputed`, `stale`, `rejected`.
-5. Leave unknown values empty; do not infer missing prices, adoption, holder counts, or transaction volumes.
-6. Keep each audit run as a dated snapshot. Do not overwrite older observations.
-7. Search interest is not absolute search volume; rankings are not adoption; wallet addresses are not necessarily unique people or Nigerian residents.
-8. Do not label cNGN as cheaper, safer, more liquid, or more widely adopted without comparable evidence.
+1. Preserve source URL, observation date and publication date.
+2. Keep historical snapshots separate when source documents disagree.
+3. Search rankings are not search volume; visibility is not conversion or adoption.
+4. Issuer and provider statements must remain labelled as such.
+5. Missing values remain missing; do not invent cNGN customer, traffic, conversion or transaction data.
+6. Do not claim a fee, ranking, adoption or retention advantage without comparable evidence.
 
-## CSV templates
+## Scope
 
-- `search_queries_template.csv`: query-level search observations and labels.
-- `stablecoin_market_template.csv`: comparable asset/provider/route observations.
-- `cngn_metrics_template.csv`: dated cNGN ecosystem measurements.
-- `evidence_corpus_template.jsonl`: one JSON evidence record per line.
+Fryia's product interface is cNGN-focused. Generic fintech/ORCAS datasets elsewhere in the repository are retained only as external model-development and evaluation benchmarks; they are not presented as cNGN customer or market data.
 
-Templates contain headers only. Add sourced observations after verification.
+## Retention demonstration
 
-## Baseline audit
-
-Import the December 2026 cNGN discovery audit as a dated benchmark, preserving its original workbook/PDF and recording which file and sheet each observation came from. If two source files disagree, retain both observations and mark the discrepancy for reconciliation.
+No actual cNGN customer-level retention dataset was supplied. The retention module therefore generates reproducible fictional records in code. Every dashboard label and evaluation report must identify these records and metrics as synthetic. Do not mix them with the real cNGN search audit or issuer snapshots.
