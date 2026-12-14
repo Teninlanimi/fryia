@@ -23,7 +23,9 @@ from src.models.lightweight_inference import (
     audit_gsc_rows,
     cluster_queries_pure_python,
     parse_gsc_csv_rows,
+
 )
+from src.seo_intelligence import analyse_queries
 
 app = Flask(__name__)
 
@@ -148,22 +150,27 @@ def api_intent():
     if not queries:
         return jsonify({"error": "No queries provided."}), 400
 
-    threshold = float(data.get("cluster_threshold", 0.28))
+    if len(queries) > 500:
+        return jsonify({"error": "Please analyse 500 queries or fewer per request."}), 400
+    try:
+        threshold = float(data.get("cluster_threshold", 0.28))
+    except (TypeError, ValueError):
+        return jsonify({"error": "cluster_threshold must be a number between 0.10 and 0.80."}), 400
+    if not 0.10 <= threshold <= 0.80:
+        return jsonify({"error": "cluster_threshold must be between 0.10 and 0.80."}), 400
+
     models = get_models()
     preds = models.predict_intent(queries)
-    clusters = cluster_queries_pure_python(queries, threshold=threshold)
-
-    results = []
-    for pred, cid in zip(preds, clusters):
-        results.append({**pred, "topic_cluster": f"Cluster {cid + 1}"})
-
-    return jsonify(
-        {
-            "count": len(results),
-            "distinct_clusters": len(set(clusters)),
-            "results": results,
-        }
-    )
+    analysis = analyse_queries(queries, preds, threshold=threshold)
+    # Model-validation metrics remain separate from per-query confidence.
+    summary = get_summary()
+    analysis["evaluation_reference"] = {
+        "source": "External fintech / ORCAS benchmark evaluation",
+        "intent_group_cv": summary.get("fintech_intent_group_cv", []),
+        "ood_stress_test": summary.get("ood_fintech_to_orcas_stress_test", {}),
+        "warning": "These are held-out benchmark metrics, not accuracy on the current uploaded query batch or cNGN customer outcomes.",
+    }
+    return jsonify(analysis)
 
 
 @app.route("/api/cannibalization", methods=["POST"])
