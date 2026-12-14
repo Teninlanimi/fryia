@@ -5,7 +5,7 @@ from collections import defaultdict
 def build_retention_summary(rows: list[dict[str, object]]) -> dict[str, object]:
     if not rows:
         return {"user_count": 0, "eligible_users": 0, "returning_users": 0,
-                "retention_rate": 0.0, "at_risk_users": 0, "cohorts": [], "risk_segments": []}
+                "retention_rate": 0.0, "at_risk_users": 0, "cohorts": [], "channel_retention": [], "risk_segments": []}
     eligible = [r for r in rows if int(r["cohort_mature"]) == 1]
     returning = sum(int(r["retained_30d"]) for r in eligible)
     cohorts = defaultdict(list)
