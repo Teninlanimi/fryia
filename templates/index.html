@@ -319,7 +319,7 @@
       <div class="card"><h3>Customer Retention Intelligence</h3><span class="badge" style="background:rgba(245,158,11,.15);color:#fbbf24;border-color:rgba(245,158,11,.35)">Synthetic demonstration data</span><p class="subtitle">No cNGN customer-level activity records were supplied. This reproducible fictional dataset demonstrates the retention workflow only; none of these metrics describe actual cNGN users.</p></div>
       <div class="grid-4" id="retention-kpis"><div class="metric"><div class="metric-label">Demo users</div><div class="metric-val">Loading…</div></div></div>
       <div class="grid-2">
-        <div class="card"><h3>Monthly cohort retention</h3><div class="table-wrap"><table id="cohort-table"><thead><tr><th>Signup cohort</th><th>Users</th><th>Retained</th><th>30-day activity</th></tr></thead><tbody></tbody></table></div></div>
+        <div class="card"><h3>Monthly cohort retention</h3><div class="table-wrap"><table id="cohort-table"><thead><tr><th>Signup cohort</th><th>Eligible users</th><th>Retained by day 30</th><th>30-day retention</th></tr></thead><tbody></tbody></table></div></div>
         <div class="card"><h3>Illustrative inactivity-risk segments</h3><div class="table-wrap"><table id="risk-table"><thead><tr><th>Risk band</th><th>Demo users</th></tr></thead><tbody></tbody></table></div><p class="subtitle">Risk bands use transparent heuristic signals in this deployed demo. They are not predictions from a production-trained churn model.</p></div>
       </div>
       <div class="card"><h3>What this demonstrates</h3><ul><li>Monthly cohort and repeat-activity measurement.</li><li>Behavioural feature design: recency, frequency, active days and failed-transaction ratio.</li><li>A separate offline Logistic Regression training workflow using synthetic labels.</li><li>A path to retrain and validate with authorised, anonymised cNGN events.</li></ul><p class="subtitle" id="retention-disclaimer">Loading demo-data notice…</p></div>
@@ -441,12 +441,12 @@
         if (!response.ok) throw new Error(data.error || 'Unable to load demo data');
         kpis.innerHTML = [
           ['Synthetic users', data.user_count],
-          ['Returning in demo window', data.returning_users],
-          ['Demo 30-day activity', (data.retention_rate * 100).toFixed(1) + '%'],
-          ['Demo users in medium/high risk bands', data.at_risk_users]
+          ['Eligible cohort users', data.eligible_users],
+          ['Retained users in first 30 days', data.returning_users],
+          ['30-day cohort retention', (data.retention_rate * 100).toFixed(1) + '%']
         ].map(([label, value]) => '<div class="metric"><div class="metric-label">' + label + '</div><div class="metric-val">' + value + '</div></div>').join('');
         document.querySelector('#cohort-table tbody').innerHTML = data.cohorts.map(r =>
-          '<tr><td>' + r.cohort_month + '</td><td>' + r.users + '</td><td>' + r.retained_users + '</td><td>' + (r.retention_rate * 100).toFixed(1) + '%</td></tr>'
+          '<tr><td>' + r.cohort_month + '</td><td>' + r.eligible_users + '</td><td>' + r.retained_users + '</td><td>' + (r.retention_rate * 100).toFixed(1) + '%</td></tr>'
         ).join('');
         document.querySelector('#risk-table tbody').innerHTML = data.risk_segments.map(r =>
           '<tr><td>' + r.segment + '</td><td>' + r.users + '</td></tr>'
