@@ -114,7 +114,10 @@ def cluster_queries(queries: list[str], threshold: float = 0.28) -> tuple[list[i
         best_cluster = None
         best_score = -1.0
         for c_idx, members in enumerate(clusters):
-            same_topic = topics[idx][0] == topics[members[0]][0]
+            same_topic = (
+                topics[idx][0] == topics[members[0]][0]
+                and topics[idx][0] != "general_fintech"
+            )
             similarities = [_cosine(vectors[idx], vectors[m]) for m in members]
             lexical = sum(similarities) / len(similarities)
             score = max(lexical, 0.82 if same_topic else 0.0)
@@ -130,7 +133,11 @@ def cluster_queries(queries: list[str], threshold: float = 0.28) -> tuple[list[i
     for cluster_id, members in enumerate(clusters):
         for member in members:
             labels[member] = cluster_id
-        topic_key, topic_label = topics[members[0]]
+        member_topic_keys = {topics[m][0] for m in members}
+        if len(member_topic_keys) == 1:
+            topic_key, topic_label = topics[members[0]]
+        else:
+            topic_key, topic_label = "lexical_similarity", "Lexically related queries"
         pair_scores = [
             _cosine(vectors[members[i]], vectors[members[j]])
             for i in range(len(members)) for j in range(i + 1, len(members))
