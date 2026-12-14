@@ -21,12 +21,12 @@ TOPIC_RULES = [
     ("stablecoin_assurance", "Stablecoin reserves & regulation",
      {"reserve", "reserves", "attestation", "backed", "transparency", "mica",
       "capital", "adequacy", "regulation", "regulatory", "redemption"}),
-    ("enterprise_settlement", "Enterprise payments & settlement",
-     {"enterprise", "settlement", "settlements", "fednow", "instant", "b2b",
-      "payout", "payouts", "payment", "payments", "merchant"}),
     ("developer_integration", "Developer APIs & integration",
      {"integrate", "integration", "api", "developer", "developers", "console",
       "sdk", "documentation", "webhook", "webhooks"}),
+    ("enterprise_settlement", "Enterprise payments & settlement",
+     {"enterprise", "settlement", "settlements", "fednow", "instant", "b2b",
+      "payout", "payouts", "payment", "payments", "merchant"}),
     ("fintech_compliance", "Fintech onboarding & KYB",
      {"kyb", "kyc", "aml", "verification", "compliance", "onboarding", "identity"}),
     ("treasury_fx", "Corporate treasury & FX",
@@ -241,11 +241,15 @@ def score_opportunity(query: str, predicted_intent: str,
 
 
 def analyse_queries(queries: list[str], predictions: list[dict[str, Any]],
-                    threshold: float = 0.28) -> dict[str, Any]:
+                    threshold: float = 0.28,
+                    visibility_gap_by_query: dict[str, float] | None = None) -> dict[str, Any]:
     labels, cluster_summaries = cluster_queries(queries, threshold)
     rows: list[dict[str, Any]] = []
     for query, prediction, cluster_id in zip(queries, predictions, labels):
-        opportunity = score_opportunity(query, str(prediction["predicted_intent"]))
+        gap_score = (visibility_gap_by_query or {}).get(query)
+        opportunity = score_opportunity(
+            query, str(prediction["predicted_intent"]), visibility_gap_score=gap_score
+        )
         rows.append({
             **prediction,
             "topic_cluster": f"Cluster {cluster_id + 1}",
