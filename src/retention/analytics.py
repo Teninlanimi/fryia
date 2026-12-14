@@ -9,14 +9,22 @@ def build_retention_summary(rows: list[dict[str, object]]) -> dict[str, object]:
     eligible = [r for r in rows if int(r["cohort_mature"]) == 1]
     returning = sum(int(r["retained_30d"]) for r in eligible)
     cohorts = defaultdict(list)
+    channels = defaultdict(list)
     for row in eligible:
         cohorts[str(row["cohort_month"])].append(row)
+        channels[str(row["acquisition_channel"])].append(row)
     cohort_rows = []
     for month, members in sorted(cohorts.items()):
         retained = sum(int(r["retained_30d"]) for r in members)
         cohort_rows.append({"cohort_month": month, "eligible_users": len(members),
                             "retained_users": retained,
                             "retention_rate": round(retained / len(members), 4)})
+    channel_rows = []
+    for channel, members in sorted(channels.items()):
+        retained = sum(int(r["retained_30d"]) for r in members)
+        channel_rows.append({"acquisition_channel": channel, "eligible_users": len(members),
+                             "retained_users": retained,
+                             "retention_rate": round(retained / len(members), 4)})
     segments = {"high": 0, "medium": 0, "low": 0}
     for row in rows:
         risk = demo_churn_risk_score(row)
@@ -26,7 +34,7 @@ def build_retention_summary(rows: list[dict[str, object]]) -> dict[str, object]:
             "returning_users": returning,
             "retention_rate": round(returning / len(eligible), 4) if eligible else 0.0,
             "at_risk_users": segments["high"] + segments["medium"],
-            "cohorts": cohort_rows,
+            "cohorts": cohort_rows, "channel_retention": channel_rows,
             "risk_segments": [{"segment": k, "users": v} for k, v in segments.items()]}
 
 def demo_churn_risk_score(row: dict[str, object]) -> float:
