@@ -386,7 +386,7 @@
       clusterEl.innerHTML = '<h3>Semantic topic groups</h3>' + data.cluster_summaries.map(group => `
         <div style="padding:10px 0;border-top:1px solid var(--border)">
           <strong>${escapeHtml(group.topic_cluster)} · ${escapeHtml(group.topic)}</strong>
-          <span class="subtitle"> · ${group.query_count} quer${group.query_count === 1 ? 'y' : 'ies'} · coherence ${(group.average_pairwise_similarity * 100).toFixed(0)}%</span>
+          <span class="subtitle"> · ${group.query_count} quer${group.query_count === 1 ? 'y' : 'ies'} · pairwise similarity ${group.average_pairwise_similarity === null ? 'n/a' : (group.average_pairwise_similarity * 100).toFixed(0) + '%'}</span>
           <div class="subtitle">${group.queries.map(escapeHtml).join(' · ')}${group.singleton ? ' · No close match; retained separately' : ''}</div>
         </div>`).join('');
 
