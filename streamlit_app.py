@@ -347,6 +347,8 @@ def main() -> None:
         k4.metric("Medium/high risk bands", retention["at_risk_users"])
         st.markdown("**Monthly cohort retention**")
         st.dataframe(pd.DataFrame(retention["cohorts"]), use_container_width=True, hide_index=True)
+        st.markdown("**Retention by acquisition channel (synthetic)**")
+        st.dataframe(pd.DataFrame(retention["channel_retention"]), use_container_width=True, hide_index=True)
         st.markdown("**Illustrative inactivity-risk segments**")
         st.dataframe(pd.DataFrame(retention["risk_segments"]), use_container_width=True, hide_index=True)
         st.info("Risk bands in this dashboard use transparent heuristic signals. Run python scripts/train_retention_demo.py to train and evaluate the separate Logistic Regression demonstration on synthetic labels. Neither result is validated on actual cNGN customers.")
