@@ -159,9 +159,21 @@ def api_intent():
     if not 0.10 <= threshold <= 0.80:
         return jsonify({"error": "cluster_threshold must be between 0.10 and 0.80."}), 400
 
+    gap_input = data.get("visibility_gap_by_query", {})
+    if not isinstance(gap_input, dict):
+        return jsonify({"error": "visibility_gap_by_query must be an object mapping exact queries to 0-100 gap scores."}), 400
+    try:
+        gap_scores = {str(key): float(value) for key, value in gap_input.items()}
+    except (TypeError, ValueError):
+        return jsonify({"error": "Visibility-gap scores must be numeric values from 0 to 100."}), 400
+    if any(not 0.0 <= value <= 100.0 for value in gap_scores.values()):
+        return jsonify({"error": "Visibility-gap scores must be between 0 and 100."}), 400
+
     models = get_models()
     preds = models.predict_intent(queries)
-    analysis = analyse_queries(queries, preds, threshold=threshold)
+    analysis = analyse_queries(
+        queries, preds, threshold=threshold, visibility_gap_by_query=gap_scores
+    )
     # Model-validation metrics remain separate from per-query confidence.
     summary = get_summary()
     analysis["evaluation_reference"] = {
