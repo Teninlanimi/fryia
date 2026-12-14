@@ -11,6 +11,18 @@ Fryia is an ML-powered SEO and customer-intelligence prototype designed around c
 - Content opportunity prioritisation and query-to-page cannibalisation analysis.
 - Future integration point for Google Search Console data to measure impressions, clicks, CTR and position over time.
 
+### 1A. Explainable semantic clustering and opportunity scoring
+- Query clustering combines corpus TF-IDF word/character features with explicit, inspectable topic anchors (reserves/regulation, enterprise settlement, developer integration, KYB, treasury/FX, on-ramp and branded navigation).
+- Average-link assignment avoids single-link chaining; unrelated queries can remain singleton clusters rather than being forced together.
+- Each query receives a cNGN relevance label (Direct, Transferable, Adjacent, Indirect or Low), market/entity context, a funnel stage, a content angle and a recommended action.
+- Opportunity scoring uses the documented weights: intent value 30%, cNGN relevance 25%, visibility gap 20%, commercial relevance 15% and evidence quality 10%.
+- When no GSC visibility-gap evidence is supplied, that component remains null and the score is normalised over available components. The UI labels the result provisional and query-only; it does not infer search volume, rankings, conversion or revenue.
+- The Flask endpoint accepts optional `visibility_gap_by_query` values (0–100) keyed by exact query when the user has evidence to supply. Scores are not silently populated from a keyword-only sample.
+
+### Confidence is not accuracy
+- Per-query confidence is the maximum predicted class probability; the batch average is descriptive model confidence only.
+- Classification accuracy requires ground-truth human labels. Held-out GroupKFold and out-of-domain benchmark metrics remain in the Model Validation view and are explicitly not presented as the accuracy of a newly uploaded query batch.
+
 ### 2. Conversion intelligence — measurement framework
 - Connect organic landing-page discovery to meaningful product actions.
 - Track eligible events such as documentation visits, wallet/onboarding starts and completed activation steps where instrumentation and permissions allow.
@@ -74,7 +86,7 @@ python scripts/score_nigeria_opportunities.py
 ## Key endpoints
 
 - `GET /health` — service health.
-- `POST /api/intent` — cNGN search-intent classification and topic clustering.
+- `POST /api/intent` — cNGN search-intent classification, semantic topic groups, confidence explanation and transparent opportunity scoring; accepts optional evidence-backed `visibility_gap_by_query` scores.
 - `POST /api/cannibalization` — query/page audit using an uploaded GSC export or external validation benchmark.
 - `GET /api/nigeria` — cNGN evidence snapshot and discovery audit.
 - `GET /api/retention-demo` — synthetic retention and cohort analytics, explicitly marked as demo data.
