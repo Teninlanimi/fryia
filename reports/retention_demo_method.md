@@ -19,7 +19,7 @@ All generated IDs use the DEMO prefix. The data is illustrative and must not be 
 
 ## Cohort definition
 
-The first-30-day retention outcome is evaluated only for mature cohorts with at least 30 days since signup. The dashboard reports eligible users and retained users by signup month. Recent cohorts that have not completed the 30-day observation window are excluded from the cohort retention denominator.
+The first-30-day retention outcome is evaluated only for mature cohorts with at least 30 days since signup. The dashboard reports eligible users and retained users by signup month and acquisition channel. This allows a demonstration of how organic-search cohorts could be compared with other acquisition sources. Recent cohorts that have not completed the 30-day observation window are excluded from the cohort retention denominator.
 
 This is a synthetic demonstration of the metric definition. A production implementation should use event timestamps and a clearly agreed definition of a qualifying return event.
 
