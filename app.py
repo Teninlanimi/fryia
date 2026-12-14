@@ -14,6 +14,9 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.config import ARTIFACTS_DIR, FINTECH_GSC_PATH
+from src.retention.analytics import build_retention_summary
+from src.retention.synthetic_data import generate_synthetic_users
+
 from src.models.lightweight_inference import (
     LIGHTWEIGHT_MODEL_PATH,
     LightweightSEOModels,
@@ -43,22 +46,33 @@ def build_nigeria_payload() -> dict[str, object]:
     ai_gaps = sum(1 for row in ai_rows if row.get("mentions_cngn", "").lower() == "no")
     return {"snapshot": CNGN_ISSUER_SNAPSHOT, "search_rows": search_rows, "search_total": len(search_rows), "search_gaps": gaps, "search_presence": len(search_rows) - gaps, "ai_rows": ai_rows, "ai_total": len(ai_rows), "ai_mentions": len(ai_rows) - ai_gaps, "opportunities": opportunities, "fees": fees, "limitations": ["Opportunity scores are heuristics, not market-size, revenue or adoption predictions.", "No time-matched executable USDT/NGN, USDT/cNGN or cNGN/NGN quotes are available; no cheapest-route claim is made.", "Weekly wallet-funnel data was not supplied, so no adoption trend is inferred.", "Regulatory authorisation for a specific issuer or service provider must be checked directly; directory listings are not proof of authorisation."]}
 
+@app.route("/api/retention-demo", methods=["GET"])
+def api_retention_demo():
+    """Return reproducible synthetic retention analytics, never real customer data."""
+    rows = generate_synthetic_users(n_users=600, seed=42)
+    summary = build_retention_summary(rows)
+    summary["data_status"] = "synthetic_demo_only"
+    summary["disclaimer"] = "All users, events and metrics are fictional demonstration data; not cNGN customer evidence."
+    summary["risk_method"] = "Transparent heuristic risk bands; the offline Logistic Regression training workflow is documented separately."
+    return jsonify(summary)
+
+
 @app.route("/api/nigeria", methods=["GET"])
 def api_nigeria():
     return jsonify(build_nigeria_payload())
 
 
 SAMPLE_QUERIES = [
-    "what is usdc reserve attestation",
-    "usdc vs pyusd enterprise settlement fees",
-    "integrate usdc payout api",
-    "circle developer console",
-    "mica stablecoin capital adequacy rules",
-    "best kyb verification software for fintech",
-    "convert eurc to usd corporate treasury",
-    "stripe dashboard login",
-    "fednow vs stablecoins for instant b2b payouts",
-    "buy usdc with ach zero fee",
+    "what is cNGN and how does it work",
+    "how to buy cNGN in Nigeria",
+    "cNGN wallet supported networks",
+    "how can my business accept cNGN payments",
+    "cNGN merchant payment integration",
+    "is cNGN backed by naira",
+    "cNGN reserve attestation report",
+    "cNGN transaction fees",
+    "cNGN API documentation",
+    "cNGN vs USDT for naira payments",
 ]
 
 _MODELS: LightweightSEOModels | None = None
