@@ -10,9 +10,6 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-from sklearn.cluster import AgglomerativeClustering
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_distances
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -55,22 +52,6 @@ def load_artifacts():
     cannibal_model = joblib.load(ARTIFACTS_DIR / "cannibalization_model.joblib")
     summary = json.loads((ARTIFACTS_DIR / "evaluation_summary.json").read_text(encoding="utf-8"))
     return intent_model, cannibal_model, summary
-
-
-def cluster_queries_by_similarity(queries: list[str], distance_threshold: float = 0.72) -> list[int]:
-    """Group semantically/lexically related queries into content clusters."""
-    if len(queries) <= 1:
-        return [0] * len(queries)
-    vec = TfidfVectorizer(ngram_range=(1, 2), analyzer="word", lowercase=True)
-    mat = vec.fit_transform(queries)
-    dist = cosine_distances(mat)
-    clustering = AgglomerativeClustering(
-        n_clusters=None,
-        metric="precomputed",
-        linkage="average",
-        distance_threshold=distance_threshold,
-    )
-    return clustering.fit_predict(dist).tolist()
 
 
 def main() -> None:
