@@ -25,7 +25,7 @@ def generate_synthetic_users(n_users: int = 600, seed: int = 42) -> list[dict[st
         days_since_last = max(0, min(90, int((1 - engagement) * 62 + rng.gauss(0, 10))))
         if transaction_count == 0:
             days_since_last = min(90, max(days_since_last, rng.randint(31, 90)))
-        retained_30d = int(rng.random() < (0.15 + 0.75 * engagement))
+        retained_30d = int(transaction_count > 0 and rng.random() < (0.15 + 0.75 * engagement))
         failure_rate = failed / max(1, transaction_count)
         future_churn_probability = min(0.92, 0.08 + 0.65 * (1 - engagement) + 0.15 * failure_rate)
         churned_next_30d = int(rng.random() < future_churn_probability)
