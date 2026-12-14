@@ -15,6 +15,7 @@ def test_retention_summary_is_bounded_and_has_mature_cohorts():
     assert summary["eligible_users"] > 0
     assert 0 <= summary["retention_rate"] <= 1
     assert summary["cohorts"]
+    assert any(row["acquisition_channel"] == "organic_search" for row in summary["channel_retention"])
     assert sum(x["users"] for x in summary["risk_segments"]) == 120
     assert 0 <= demo_churn_risk_score(rows[0]) <= 1
 
