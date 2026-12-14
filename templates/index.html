@@ -196,17 +196,17 @@
     <!-- TAB 3 -->
     <section id="tab-eval" class="tab-panel">
       <div class="card">
-        <h3 style="margin-top:0;">Evaluation &amp; Leakage Audit Summary</h3>
+        <h3 style="margin-top:0;">Model Validation — External Benchmarks</h3>
         <p class="subtitle">
           Selected Intent Model: <strong>{{ summary.best_intent_model }}</strong> |
           Selected Cannibalization Model: <strong>{{ summary.best_cannibalization_model }}</strong><br/>
-          Intent models are evaluated via <strong>5-fold GroupKFold(entity_group)</strong> strictly on non-paraphrased original queries. Cannibalization models are evaluated via <strong>4-fold GroupKFold(site_id)</strong> on unseen domains using predicted intents.
+          These results are external fintech/ORCAS validation benchmarks, not cNGN customer outcomes or cNGN-specific model metrics. Intent models use <strong>5-fold GroupKFold(entity_group)</strong>; cannibalization models use <strong>4-fold GroupKFold(site_id)</strong>.
         </p>
       </div>
 
       <div class="grid-2">
         <div class="card table-wrap">
-          <h4 style="margin-top:0;">Fintech Intent — Honest Entity-Grouped CV</h4>
+          <h4 style="margin-top:0;">External Fintech Intent — Honest Entity-Grouped CV</h4>
           <table>
             <thead><tr><th>Model</th><th>Accuracy</th><th>Macro-F1</th><th>ECE</th></tr></thead>
             <tbody>
@@ -223,7 +223,7 @@
         </div>
 
         <div class="card table-wrap">
-          <h4 style="margin-top:0;">Fintech Intent — Inflated Random CV (Leakage Demo)</h4>
+          <h4 style="margin-top:0;">External Fintech Intent — Random CV Leakage Demonstration</h4>
           <table>
             <thead><tr><th>Model</th><th>Accuracy</th><th>Macro-F1</th><th>ECE</th></tr></thead>
             <tbody>
@@ -262,7 +262,7 @@
         </div>
 
         <div class="card table-wrap">
-          <h4 style="margin-top:0;">GSC Cannibalization — Unseen-Site 4-Fold CV</h4>
+          <h4 style="margin-top:0;">External GSC Benchmark — Unseen-Site 4-Fold CV</h4>
           <table>
             <thead><tr><th>Model</th><th>PR-AUC</th><th>P@20</th><th>F1</th><th>Precision</th></tr></thead>
             <tbody>
