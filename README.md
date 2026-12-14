@@ -17,7 +17,7 @@ Fryia is an ML-powered SEO and customer-intelligence prototype designed around c
 - Each query receives a cNGN relevance label (Direct, Transferable, Adjacent, Indirect or Low), market/entity context, a funnel stage, a content angle and a recommended action.
 - Opportunity scoring uses the documented weights: intent value 30%, cNGN relevance 25%, visibility gap 20%, commercial relevance 15% and evidence quality 10%.
 - When no GSC visibility-gap evidence is supplied, that component remains null and the score is normalised over available components. The UI labels the result provisional and query-only; it does not infer search volume, rankings, conversion or revenue.
-- The Flask endpoint accepts optional `visibility_gap_by_query` values (0–100) keyed by exact query when the user has evidence to supply. Scores are not silently populated from a keyword-only sample.
+- The Flask endpoint accepts optional `visibility_gap_by_query` values (0–100) keyed by exact query when the user has evidence to supply: 0 means no observed cNGN visibility gap; 100 means a severe observed gap. Include a dated, source-backed estimate. Scores are not silently populated from a keyword-only sample.
 
 ### Confidence is not accuracy
 - Per-query confidence is the maximum predicted class probability; the batch average is descriptive model confidence only.
