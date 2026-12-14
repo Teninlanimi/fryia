@@ -21,7 +21,6 @@ from src.models.lightweight_inference import (
     LIGHTWEIGHT_MODEL_PATH,
     LightweightSEOModels,
     audit_gsc_rows,
-    cluster_queries_pure_python,
     parse_gsc_csv_rows,
 
 )
