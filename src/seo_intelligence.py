@@ -157,11 +157,13 @@ def cluster_queries(queries: list[str], threshold: float = 0.28) -> tuple[list[i
 
 def _entity(query: str) -> str:
     q = query.lower()
-    for entity in ("usdc", "usdt", "eurc", "pyusd", "circle", "fednow", "mica",
-                   "kyb", "stripe", "ach", "cngn"):
-        if re.search(rf"\b{re.escape(entity)}\b", q):
-            return entity.upper()
-    return "General fintech"
+    matches = [
+        entity.upper()
+        for entity in ("usdc", "usdt", "eurc", "pyusd", "circle", "fednow", "mica",
+                       "kyb", "stripe", "ach", "cngn")
+        if re.search(rf"\b{re.escape(entity)}\b", q)
+    ]
+    return ", ".join(matches) if matches else "General fintech"
 
 
 def _relevance(query: str, topic_key: str) -> tuple[str, float, str]:
