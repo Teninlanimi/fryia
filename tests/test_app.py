@@ -45,6 +45,27 @@ def test_flask_app_routes_and_apis():
         "transactional",
         "navigational",
     ]
+    assert "not accuracy" in payload["confidence_explanation"].lower()
+    assert len(payload["cluster_summaries"]) >= 1
+    assert all("opportunity_score" in row for row in payload["results"])
+    assert all(row["score_components"]["visibility_gap"] is None for row in payload["results"])
+
+    evidence_resp = client.post(
+        "/api/intent",
+        json={
+            "queries": ["what is cNGN reserve attestation"],
+            "visibility_gap_by_query": {"what is cNGN reserve attestation": 85},
+        },
+    )
+    assert evidence_resp.status_code == 200
+    evidence_row = evidence_resp.get_json()["results"][0]
+    assert evidence_row["score_components"]["visibility_gap"] == 85.0
+
+    invalid_gap_resp = client.post(
+        "/api/intent",
+        json={"queries": ["what is cNGN"], "visibility_gap_by_query": {"what is cNGN": 120}},
+    )
+    assert invalid_gap_resp.status_code == 400
 
     cannibal_resp = client.post(
         "/api/cannibalization",
