@@ -393,6 +393,9 @@
       const tbody = document.querySelector('#intent-table tbody');
       tbody.innerHTML = data.results.map(r => {
         const probs = Object.entries(r.probabilities).map(([k, v]) => `${k.slice(0, 4)}: ${(v * 100).toFixed(0)}%`).join(' · ');
+        const scoreDetails = Object.entries(r.score_components).map(([key, value]) =>
+          `${key}: ${value === null ? 'not available' : value}`
+        ).join(' | ');
         return `<tr>
           <td>${escapeHtml(r.query)}</td>
           <td>${intentBadge(r.predicted_intent)}</td>
@@ -400,7 +403,7 @@
           <td>${escapeHtml(r.topic_cluster)}<br/><span class="subtitle">${escapeHtml(r.topic)}</span></td>
           <td>${escapeHtml(r.cngn_relevance)}</td>
           <td>${escapeHtml(r.market)}<br/><span class="subtitle">${escapeHtml(r.entity)}</span></td>
-          <td><strong>${r.opportunity_score.toFixed(1)}</strong><br/><span class="subtitle">Provisional</span></td>
+          <td title="${escapeHtml(scoreDetails)}"><strong>${r.opportunity_score.toFixed(1)}</strong><br/><span class="subtitle">${escapeHtml(r.score_status.replaceAll('_', ' '))}</span></td>
           <td>${escapeHtml(r.funnel_stage)}</td>
           <td>${escapeHtml(r.recommended_action)}<br/><span class="subtitle">Content: ${escapeHtml(r.content_opportunity)}</span></td>
           <td class="mono">${probs}</td>
