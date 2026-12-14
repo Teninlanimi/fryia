@@ -27,6 +27,7 @@ from src.features.cannibalization_features import (
 from src.models.cannibalization_model import recommend_seo_action
 from src.retention.analytics import build_retention_summary
 from src.retention.synthetic_data import generate_synthetic_users
+from src.seo_intelligence import analyse_queries
 
 st.set_page_config(
     page_title="Fryia — cNGN SEO & Customer Intelligence",
@@ -111,10 +112,10 @@ def main() -> None:
                 "Or upload a CSV with a `query` column", type=["csv"], key="kw_upload"
             )
             dist_thresh = st.slider(
-                "Clustering distance threshold (lower = tighter clusters)",
-                min_value=0.40,
-                max_value=0.90,
-                value=0.72,
+                "Semantic similarity threshold (lower = looser clusters)",
+                min_value=0.10,
+                max_value=0.80,
+                value=0.28,
                 step=0.02,
             )
 
@@ -130,35 +131,56 @@ def main() -> None:
             queries = [line.strip() for line in raw_text.splitlines() if line.strip()]
 
         if queries:
-            preds = intent_model.predict(queries)
             proba = intent_model.predict_proba(queries)
-            clusters = cluster_queries_by_similarity(queries, distance_threshold=dist_thresh)
-
-            out_rows = []
-            for idx, q in enumerate(queries):
-                row_p = proba[idx]
-                top_conf = float(np.max(row_p))
-                row_dict = {
-                    "query": q,
+            preds = intent_model.predict(queries)
+            prediction_rows = []
+            for idx, query in enumerate(queries):
+                row_probs = [float(value) for value in proba[idx]]
+                best_idx = int(np.argmax(row_probs))
+                prediction_rows.append({
+                    "query": query,
                     "predicted_intent": str(preds[idx]),
-                    "confidence": round(top_conf, 3),
-                    "topic_cluster": f"Cluster {clusters[idx] + 1}",
-                }
-                for c_idx, cls_name in enumerate(classes):
-                    row_dict[f"p_{cls_name}"] = round(float(row_p[c_idx]), 3)
-                out_rows.append(row_dict)
+                    "confidence": round(row_probs[best_idx], 4),
+                    "probabilities": {
+                        str(class_name): round(row_probs[class_idx], 4)
+                        for class_idx, class_name in enumerate(classes)
+                    },
+                })
 
-            result_df = pd.DataFrame(out_rows)
+            analysis = analyse_queries(queries, prediction_rows, threshold=dist_thresh)
+            result_df = pd.DataFrame(analysis["results"])
             m1, m2, m3 = st.columns(3)
-            m1.metric("Queries Analyzed", len(result_df))
-            m2.metric("Distinct Topic Clusters", result_df["topic_cluster"].nunique())
-            m3.metric("Avg Confidence", f"{result_df['confidence'].mean():.1%}")
+            m1.metric("Queries Analysed", len(result_df))
+            m2.metric("Semantic Topic Clusters", analysis["distinct_clusters"])
+            m3.metric("Average Predicted Confidence", f"{analysis['average_predicted_confidence']:.1%}")
+            st.caption(analysis["confidence_explanation"])
+            st.caption("Confidence is not accuracy. See the Model Validation tab for held-out external benchmark metrics; those metrics do not validate this uploaded query batch.")
 
-            st.dataframe(result_df, use_container_width=True, hide_index=True)
+            st.markdown("**Semantic topic groups**")
+            cluster_df = pd.DataFrame([
+                {
+                    "Topic cluster": group["topic_cluster"],
+                    "Topic": group["topic"],
+                    "Queries": " · ".join(group["queries"]),
+                    "Query count": group["query_count"],
+                    "Average pairwise similarity": group["average_pairwise_similarity"],
+                    "Singleton": group["singleton"],
+                }
+                for group in analysis["cluster_summaries"]
+            ])
+            st.dataframe(cluster_df, use_container_width=True, hide_index=True)
+
+            display_cols = [
+                "query", "predicted_intent", "confidence", "topic_cluster", "topic",
+                "cngn_relevance", "market", "entity", "opportunity_score",
+                "score_status", "funnel_stage", "content_opportunity", "recommended_action",
+            ]
+            st.dataframe(result_df[display_cols], use_container_width=True, hide_index=True)
+            st.caption("Opportunity scores are provisional query-only heuristics. Search visibility gap is left unavailable until GSC evidence is supplied; no search volume, ranking, conversion or revenue is inferred.")
             st.download_button(
-                "Download Intent & Cluster CSV",
-                data=result_df.to_csv(index=False).encode("utf-8"),
-                file_name="fintech_intent_clusters.csv",
+                "Download Intent, Clusters & Opportunities CSV",
+                data=result_df.drop(columns=["probabilities"], errors="ignore").to_csv(index=False).encode("utf-8"),
+                file_name="fryia_intent_clusters_opportunities.csv",
                 mime="text/csv",
             )
 
