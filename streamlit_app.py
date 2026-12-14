@@ -90,7 +90,7 @@ def main() -> None:
             )
         with col_right:
             uploaded_kw = st.file_uploader(
-                "Or upload a CSV with a `query` column", type=["csv"], key="kw_upload"
+                "Or upload a CSV with `query` and optional `visibility_gap_score` columns", type=["csv"], key="kw_upload"
             )
             dist_thresh = st.slider(
                 "Semantic similarity threshold (lower = looser clusters)",
@@ -101,6 +101,7 @@ def main() -> None:
             )
 
         queries: list[str] = []
+        visibility_gap_by_query: dict[str, float] = {}
         if uploaded_kw is not None:
             kw_df = pd.read_csv(uploaded_kw)
             col_name = next((c for c in kw_df.columns if c.strip().lower() in {"query", "keyword"}), None)
@@ -108,6 +109,17 @@ def main() -> None:
                 st.warning("Uploaded CSV must contain a `query` or `keyword` column.")
             else:
                 queries = kw_df[col_name].dropna().astype(str).str.strip().tolist()
+                gap_col = next((col for col in kw_df.columns if col.strip().lower() == "visibility_gap_score"), None)
+                if gap_col is not None:
+                    numeric_gaps = pd.to_numeric(kw_df[gap_col], errors="coerce")
+                    invalid = numeric_gaps.dropna().loc[lambda values: (values < 0) | (values > 100)]
+                    if not invalid.empty:
+                        st.warning("Visibility-gap scores must be between 0 and 100; invalid values were ignored.")
+                    visibility_gap_by_query = {
+                        str(kw_df.iloc[idx][col_name]).strip(): float(value)
+                        for idx, value in numeric_gaps.items()
+                        if pd.notna(value) and 0 <= float(value) <= 100
+                    }
         else:
             queries = [line.strip() for line in raw_text.splitlines() if line.strip()]
 
@@ -128,7 +140,10 @@ def main() -> None:
                     },
                 })
 
-            analysis = analyse_queries(queries, prediction_rows, threshold=dist_thresh)
+            analysis = analyse_queries(
+                queries, prediction_rows, threshold=dist_thresh,
+                visibility_gap_by_query=visibility_gap_by_query,
+            )
             result_df = pd.DataFrame(analysis["results"])
             m1, m2, m3 = st.columns(3)
             m1.metric("Queries Analysed", len(result_df))
@@ -157,7 +172,7 @@ def main() -> None:
                 "score_status", "funnel_stage", "content_opportunity", "recommended_action",
             ]
             st.dataframe(result_df[display_cols], use_container_width=True, hide_index=True)
-            st.caption("Opportunity scores are provisional query-only heuristics. Search visibility gap is left unavailable until GSC evidence is supplied; no search volume, ranking, conversion or revenue is inferred.")
+            st.caption("Opportunity scores are provisional heuristics. Add an optional visibility_gap_score column (0–100) to the uploaded query CSV to include a user-supplied gap estimate; otherwise that component remains unavailable. No search volume, ranking, conversion or revenue is inferred.")
             st.download_button(
                 "Download Intent, Clusters & Opportunities CSV",
                 data=result_df.drop(columns=["probabilities"], errors="ignore").to_csv(index=False).encode("utf-8"),
