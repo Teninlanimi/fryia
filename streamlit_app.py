@@ -1,4 +1,4 @@
-"""Streamlit application for Stablecoin & Fintech SEO Intent & Cannibalization Auditing."""
+"""Streamlit research workspace for cNGN SEO, conversion and retention intelligence."""
 
 from __future__ import annotations
 
@@ -25,24 +25,26 @@ from src.features.cannibalization_features import (
     build_cannibalization_clusters,
 )
 from src.models.cannibalization_model import recommend_seo_action
+from src.retention.analytics import build_retention_summary
+from src.retention.synthetic_data import generate_synthetic_users
 
 st.set_page_config(
-    page_title="Stablecoin & Fintech SEO Intelligence",
+    page_title="Fryia — cNGN SEO & Customer Intelligence",
     page_icon="🪙",
     layout="wide",
 )
 
 SAMPLE_QUERIES = [
-    "what is usdc reserve attestation",
-    "usdc vs pyusd enterprise settlement fees",
-    "integrate usdc payout api",
-    "circle developer console",
-    "mica stablecoin capital adequacy rules",
-    "best kyb verification software for fintech",
-    "convert eurc to usd corporate treasury",
-    "stripe dashboard login",
-    "fednow vs stablecoins for instant b2b payouts",
-    "buy usdc with ach zero fee",
+    "what is cNGN and how does it work",
+    "how to buy cNGN in Nigeria",
+    "cNGN wallet supported networks",
+    "how can my business accept cNGN payments",
+    "cNGN merchant payment integration",
+    "is cNGN backed by naira",
+    "cNGN reserve attestation report",
+    "cNGN transaction fees",
+    "cNGN API documentation",
+    "cNGN vs USDT for naira payments",
 ]
 
 
@@ -71,9 +73,9 @@ def cluster_queries_by_similarity(queries: list[str], distance_threshold: float 
 
 
 def main() -> None:
-    st.title("Stablecoin & Fintech SEO Intelligence")
+    st.title("Fryia — cNGN SEO & Customer Intelligence")
     st.caption(
-        "Calibrated Search Intent Classification, Semantic Keyword Clustering & GSC Keyword Cannibalization Auditing"
+        "ML-powered cNGN discovery, content prioritisation, conversion measurement and retention intelligence"
     )
 
     if not (ARTIFACTS_DIR / "intent_model.joblib").exists():
@@ -83,12 +85,13 @@ def main() -> None:
     intent_model, cannibal_model, summary = load_artifacts()
     classes = [str(c) for c in intent_model.classes_]
 
-    tab_intent, tab_cannibal, tab_eval, tab_nigeria = st.tabs(
+    tab_intent, tab_cannibal, tab_eval, tab_nigeria, tab_retention = st.tabs(
         [
-            "1. Search Intent & Keyword Clustering",
-            "2. GSC Cannibalization & Query-Page Audit",
-            "3. Honest Evaluation & Leakage Audit",
-            "4. Nigeria Market Intelligence",
+            "1. cNGN SEO Intent & Keyword Clustering",
+            "2. Content & GSC Audit (external benchmark)",
+            "3. Model Validation",
+            "4. cNGN Search Evidence",
+            "5. Retention Demo (synthetic)",
         ]
     )
 
@@ -99,7 +102,7 @@ def main() -> None:
 
         with col_left:
             raw_text = st.text_area(
-                "Enter stablecoin / fintech search queries (one per line):",
+                "Enter cNGN search queries (one per line):",
                 value="\n".join(SAMPLE_QUERIES),
                 height=220,
             )
@@ -288,7 +291,7 @@ def main() -> None:
 
     # --- TAB 4: NIGERIA MARKET INTELLIGENCE ---
     with tab_nigeria:
-        st.subheader("Nigeria Stablecoin & cNGN Market Intelligence")
+        st.subheader("cNGN Search & AI Discovery Evidence")
         st.caption("Source-labelled snapshots and discovery gaps. Issuer/provider statements are not independent verification; missing quotes are not treated as zero-cost.")
         nigeria_dir = PROJECT_ROOT / "data" / "nigeria" / "benchmarks"
         metrics_path = nigeria_dir / "cngn_official_snapshot_2026-12-10.csv"
@@ -340,6 +343,22 @@ def main() -> None:
         else:
             st.caption("Opportunity scores are generated after workbook import by scripts/score_nigeria_opportunities.py. They do not estimate demand or adoption.")
 
+    # --- TAB 5: SYNTHETIC RETENTION DEMONSTRATION ---
+    with tab_retention:
+        st.subheader("Customer Retention Intelligence — Synthetic Demonstration")
+        st.warning("All user records and metrics in this tab are synthetic. They are not actual cNGN customer data.")
+        demo_rows = generate_synthetic_users(n_users=600, seed=42)
+        retention = build_retention_summary(demo_rows)
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Synthetic users", retention["user_count"])
+        k2.metric("Returning users (demo)", retention["returning_users"])
+        k3.metric("Demo 30-day activity", f"{retention['retention_rate']:.1%}")
+        k4.metric("Medium/high risk bands", retention["at_risk_users"])
+        st.markdown("**Monthly cohort retention**")
+        st.dataframe(pd.DataFrame(retention["cohorts"]), use_container_width=True, hide_index=True)
+        st.markdown("**Illustrative inactivity-risk segments**")
+        st.dataframe(pd.DataFrame(retention["risk_segments"]), use_container_width=True, hide_index=True)
+        st.info("Risk bands in this dashboard use transparent heuristic signals. Run python scripts/train_retention_demo.py to train and evaluate the separate Logistic Regression demonstration on synthetic labels. Neither result is validated on actual cNGN customers.")
 
 
 if __name__ == "__main__":
