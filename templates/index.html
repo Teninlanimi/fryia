@@ -322,6 +322,7 @@
         <div class="card"><h3>Monthly cohort retention</h3><div class="table-wrap"><table id="cohort-table"><thead><tr><th>Signup cohort</th><th>Eligible users</th><th>Retained by day 30</th><th>30-day retention</th></tr></thead><tbody></tbody></table></div></div>
         <div class="card"><h3>Illustrative inactivity-risk segments</h3><div class="table-wrap"><table id="risk-table"><thead><tr><th>Risk band</th><th>Demo users</th></tr></thead><tbody></tbody></table></div><p class="subtitle">Risk bands use transparent heuristic signals in this deployed demo. They are not predictions from a production-trained churn model.</p></div>
       </div>
+      <div class="card"><h3>Retention by acquisition channel</h3><p class="subtitle">Synthetic illustration of how organic-search cohorts could be compared with other acquisition channels once real, privacy-safe attribution data is available.</p><div class="table-wrap"><table id="channel-retention-table"><thead><tr><th>Acquisition channel</th><th>Eligible users</th><th>Retained users</th><th>30-day retention</th></tr></thead><tbody></tbody></table></div></div>
       <div class="card"><h3>What this demonstrates</h3><ul><li>Monthly cohort and repeat-activity measurement.</li><li>Behavioural feature design: recency, frequency, active days and failed-transaction ratio.</li><li>A separate offline Logistic Regression training workflow using synthetic labels.</li><li>A path to retrain and validate with authorised, anonymised cNGN events.</li></ul><p class="subtitle" id="retention-disclaimer">Loading demo-data notice…</p></div>
     </section>
   </div>
@@ -447,6 +448,9 @@
         ].map(([label, value]) => '<div class="metric"><div class="metric-label">' + label + '</div><div class="metric-val">' + value + '</div></div>').join('');
         document.querySelector('#cohort-table tbody').innerHTML = data.cohorts.map(r =>
           '<tr><td>' + r.cohort_month + '</td><td>' + r.eligible_users + '</td><td>' + r.retained_users + '</td><td>' + (r.retention_rate * 100).toFixed(1) + '%</td></tr>'
+        ).join('');
+        document.querySelector('#channel-retention-table tbody').innerHTML = data.channel_retention.map(r =>
+          '<tr><td>' + r.acquisition_channel + '</td><td>' + r.eligible_users + '</td><td>' + r.retained_users + '</td><td>' + (r.retention_rate * 100).toFixed(1) + '%</td></tr>'
         ).join('');
         document.querySelector('#risk-table tbody').innerHTML = data.risk_segments.map(r =>
           '<tr><td>' + r.segment + '</td><td>' + r.users + '</td></tr>'
