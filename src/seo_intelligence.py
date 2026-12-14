@@ -277,6 +277,13 @@ def analyse_queries(queries: list[str], predictions: list[dict[str, Any]],
         "average_predicted_confidence": round(sum(confidences) / len(confidences), 4) if confidences else 0.0,
         "confidence_explanation": "Average of each query's highest predicted class probability. It is not accuracy; accuracy requires human-labelled ground truth.",
         "clustering_method": "Topic-anchored TF-IDF word/character similarity with average-link assignment; singleton topics are retained when no related query meets the threshold.",
+        "score_method": {
+            "weights": WEIGHTS,
+            "normalization": "Available components are reweighted to sum to 1.0 when a component is unavailable; missing evidence is never filled with an assumed value.",
+            "visibility_gap_scale": "0 = no observed cNGN visibility gap; 100 = severe observed gap. Supply a dated, source-backed estimate.",
+            "relevance_scale": {"Direct": 100, "Transferable": 75, "Adjacent": 55, "Indirect": 35, "Low": 15},
+            "limitations": "Provisional prioritisation heuristic, not a search-volume, ranking, conversion, revenue or adoption forecast.",
+        },
         "cluster_summaries": cluster_summaries,
         "results": rows,
     }
