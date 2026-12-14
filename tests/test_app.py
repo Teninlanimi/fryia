@@ -15,7 +15,7 @@ def test_streamlit_app_renders_without_exceptions():
     at = AppTest.from_file(STREAMLIT_PATH, default_timeout=20)
     at.run()
     assert not at.exception
-    assert len(at.tabs) == 4
+    assert len(at.tabs) == 5
     assert len(at.dataframe) >= 2
 
 
@@ -29,7 +29,9 @@ def test_flask_app_routes_and_apis():
     home_resp = client.get("/")
     assert home_resp.status_code == 200
     assert b"Fryia" in home_resp.data
-    assert b"4. Nigeria Market Intelligence" in home_resp.data
+    assert b"4. cNGN Search Evidence" in home_resp.data
+    assert b"5. Conversion Measurement" in home_resp.data
+    assert b"6. Retention Demo" in home_resp.data
 
     intent_resp = client.post(
         "/api/intent",
@@ -64,3 +66,15 @@ def test_nigeria_market_intelligence_api_returns_committed_evidence():
     assert len(payload["opportunities"]) == 6
     assert payload["snapshot"]["as_of"] == "10 December 2026"
     assert payload["limitations"]
+
+
+def test_synthetic_retention_demo_api_is_explicitly_labelled():
+    client = flask_app.test_client()
+    response = client.get("/api/retention-demo")
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["data_status"] == "synthetic_demo_only"
+    assert payload["user_count"] == 600
+    assert "fictional" in payload["disclaimer"]
+    assert len(payload["cohorts"]) > 0
+    assert sum(segment["users"] for segment in payload["risk_segments"]) == 600
